@@ -1,0 +1,32 @@
+{
+ "version": "v3",
+ "trained_on": "S1",
+ "C_chosen_on": "S2",
+ "C": 3.0,
+ "features": [
+  "st_ST2",
+  "st_ST3",
+  "st_ST4",
+  "st_ST5",
+  "log_dwell",
+  "order_k",
+  "prior_logit",
+  "prior_n",
+  "late",
+  "weekend"
+ ],
+ "coef": [
+  -0.871847,
+  -0.19231,
+  0.059546,
+  0.435592,
+  0.243598,
+  0.039533,
+  0.507051,
+  -0.094663,
+  0.089555,
+  0.313305
+ ],
+ "intercept": 0.143231,
+ "n_train": 1133
+}

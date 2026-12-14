@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>G27 실측 기록기 (30회 · 페일세이프 · 60분 무인 가동)</title>
+<style>
+  :root { --navy:#1C4587; --ink:#1D2433; --mute:#5A6272; --line:#D9DEE8; --ok:#1A8656; --bad:#C8344D; --amber:#B7791F; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color:var(--ink); background:#F6F7FA; }
+  header { background:var(--navy); color:#fff; padding:14px 22px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; font-weight:700; }
+  header .conn { margin-left:auto; display:flex; gap:8px; align-items:center; }
+  button { font:inherit; font-size:14px; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+  button.primary { background:var(--navy); color:#fff; border-color:var(--navy); }
+  button.go { background:var(--ok); color:#fff; border-color:var(--ok); }
+  button.stop { background:var(--bad); color:#fff; border-color:var(--bad); }
+  button:disabled { opacity:.45; cursor:default; }
+  header button { border-color:#fff; }
+  .dot { width:10px; height:10px; border-radius:50%; background:#8A93A3; display:inline-block; }
+  .dot.on { background:#4ADE80; }
+  main { display:grid; grid-template-columns: 420px 1fr; gap:16px; padding:16px 22px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:16px; }
+  h2 { font-size:15px; margin:0 0 10px; color:var(--navy); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:6px 0; }
+  .kpis { display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; }
+  .kpi { border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .kpi .v { font-size:20px; font-weight:700; }
+  .kpi .l { font-size:12px; color:var(--mute); }
+  .led { display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px; }
+  .led .bulb { width:22px; height:22px; border-radius:50%; background:#E3E7EF; border:2px solid #C5CCD8; }
+  .led .bulb.on { background:#FFB020; border-color:#E08E00; box-shadow:0 0 14px #FFB020; }
+  .bar { height:10px; background:#E3E7EF; border-radius:6px; overflow:hidden; }
+  .bar > div { height:100%; width:0; background:var(--ok); }
+  .hint { font-size:12.5px; color:var(--mute); line-height:1.55; }
+  .warn { color:var(--bad); font-weight:700; font-size:13px; }
+  input[type=text] { font:inherit; font-size:14px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; flex:1; min-width:120px; }
+  #log { font-family: ui-monospace, Menlo, monospace; font-size:12px; line-height:1.45; background:#0F1626; color:#D6DEEF; border-radius:10px; padding:10px 12px; height:calc(100vh - 210px); overflow:auto; white-space:pre-wrap; }
+  #log .LOOP { color:#9EE6B8; } #log .HB { color:#8EC5FF; } #log .ERR { color:#FF8A8A; } #log .NOTE { color:#FFD36B; font-weight:700; } #log .SENT { color:#7C8AA5; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  td { padding:3px 4px; border-bottom:1px solid #EEF1F6; } td:last-child { text-align:right; font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>G27 실측 기록기</h1>
+  <span style="font-size:13px;opacity:.85">30회 실측 · 페일세이프 5종 · 60분 무인 가동 · 모든 줄을 CSV로 저장</span>
+  <div class="conn">
+    <span class="dot" id="dot"></span><span id="connTxt" style="font-size:13px">연결 안 됨</span>
+    <button id="btnConn" class="primary">ESP32 연결</button>
+    <button id="btnSave">기록 저장 (CSV)</button>
+  </div>
+</header>
+<main>
+<div>
+  <section>
+    <h2>지금 상태</h2>
+    <div class="led" style="margin-bottom:10px"><span class="bulb" id="bulb"></span><span id="ledTxt">LED 꺼짐</span></div>
+    <div class="kpis">
+      <div class="kpi"><div class="v" id="kLoop">0</div><div class="l">LOOP 줄 (루프 1회)</div></div>
+      <div class="kpi"><div class="v" id="kHb">0</div><div class="l">HB 줄 (60초마다)</div></div>
+      <div class="kpi"><div class="v" id="kErr">0</div><div class="l">ERR 줄 (오류)</div></div>
+      <div class="kpi"><div class="v" id="kInfer">–</div><div class="l">ESP32 추론 µs (중앙값)</div></div>
+      <div class="kpi"><div class="v" id="kTapQuiz">–</div><div class="l">태그→퀴즈 ms (중앙값)</div></div>
+      <div class="kpi"><div class="v" id="kUp">–</div><div class="l">ESP32 켜진 시간</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>① 직접 입력 · 메모 (30회 실측, 페일세이프 테스트)</h2>
+    <div class="row">
+      <button data-cmd="z">z 빈 상태로 시작</button>
+      <button data-cmd="r">r 미리 넣은 33답으로 (영상용)</button>
+      <button data-cmd="s">s 상태 보기</button>
+    </div>
+    <div class="row"><input type="text" id="cmd" placeholder="ESP32에 보낼 명령 (예: t, 1, 3)"><button id="btnSend">보내기</button></div>
+    <div class="hint" style="margin-top:8px">테스트를 시작하고 끝낼 때 아래 버튼을 눌러 두면, 기록 안에 표시가 남아서 나중에 구간을 정확히 나눌 수 있어요.</div>
+    <div class="row">
+      <button class="note" data-note="영상 촬영 시작">영상 시작</button>
+      <button class="note" data-note="영상 촬영 끝">영상 끝</button>
+      <button class="note" data-note="30회 실측 시작">30회 시작</button>
+      <button class="note" data-note="30회 실측 끝">30회 끝</button>
+    </div>
+    <div class="row">
+      <button class="note" data-note="FS1 ESP32 리셋 버튼">FS1 리셋</button>
+      <button class="note" data-note="FS2 퀴즈 중 Uno 선 뽑음">FS2 Uno 선</button>
+      <button class="note" data-note="FS3 RC522 선 잠깐 뽑음">FS3 RC522 선</button>
+      <button class="note" data-note="FS4 답 안 하고 기다림">FS4 무응답</button>
+      <button class="note" data-note="FS5 같은 카드 3초 안 두 번">FS5 같은 카드</button>
+    </div>
+    <div class="row"><input type="text" id="memo" placeholder="자유 메모 (예: 카드 인식 안 됨, 다시 찍음)"><button id="btnMemo">메모 넣기</button></div>
+  </section>
+
+  <section>
+    <h2>② 60분 무인 가동</h2>
+    <div class="hint">기록된 시뮬레이션 방문 210건(S4 · ST1 · 12/1–12/5)을 20초마다 ESP32에 보내요. ESP32가 직접 모델을 계산하고 규칙으로 판단해서 LED를 켜요. 약 70분 걸려요. 12/1, 12/2, 12/4 기록 중간에 LED가 한 번씩 켜지는 게 정상이고(기록상 예상 3번), 날이 바뀔 때마다 하루 시작처럼 초기화돼서 LED가 꺼져요.</div>
+    <div class="row" style="margin-top:10px">
+      <button id="btnRun" class="go">무인 가동 시작</button>
+      <button id="btnStop" class="stop" disabled>멈춤</button>
+      <span id="runTxt" style="font-size:13px;color:var(--mute)">대기 중</span>
+    </div>
+    <div class="bar"><div id="prog"></div></div>
+    <table style="margin-top:10px">
+      <tr><td>보낸 순환 / 전체</td><td id="rSent">0 / 0</td></tr>
+      <tr><td>ESP32와 파이썬 확률 차이 (최대)</td><td id="rDiff">–</td></tr>
+      <tr><td>LED 켜짐: ESP32 / 기록상 예상</td><td id="rFlag">0 / 0</td></tr>
+      <tr><td>걸린 시간</td><td id="rTime">0분</td></tr>
+    </table>
+    <div id="runWarn" class="warn" style="margin-top:8px"></div>
+    <div class="hint" style="margin-top:8px">이 창을 맨 앞에 띄워 두고, 노트북은 충전기에 꽂고, 덮개를 닫지 마세요. 끝나면 <b>기록 저장</b>을 누르세요.</div>
+  </section>
+</div>
+<div>
+  <div id="log"></div>
+</div>
+</main>
+<script>
+const REPLAY = [["2026-12-01","2026-12-01-0002",5.65,1,0,0,0,0,0,0.6458,""],["2026-12-01","2026-12-01-0004",6.39,1,0,0,0,0,0,0.6527,""],["2026-12-01","2026-12-01-0008",5.28,1,0,0,0,0,0,0.6421,""],["2026-12-01","2026-12-01-0010",6.59,1,0,0,0,0,0,0.6544,""],["2026-12-01","2026-12-01-0011",6.91,1,0,0,0,0,0,0.657,""],["2026-12-01","2026-12-01-0012",10.14,1,0,0,0,0,1,0.6777,""],["2026-12-01","2026-12-01-0014",7.87,1,0,0,0,0,0,0.6641,""],["2026-12-01","2026-12-01-0016",8.66,1,0,0,0,0,1,0.6692,""],["2026-12-01","2026-12-01-0017",6.64,1,0,0,0,0,0,0.6548,""],["2026-12-01","2026-12-01-0019",5.55,1,0,0,0,0,0,0.6449,""],["2026-12-01","2026-12-01-0020",8.72,1,0,0,0,0,1,0.6696,""],["2026-12-01","2026-12-01-0025",10.19,2,1,1,0,0,0,0.7208,""],["2026-12-01","2026-12-01-0026",7.49,2,1,1,0,0,0,0.7055,""],["2026-12-01","2026-12-01-0028",5.86,1,0,0,0,0,0,0.6479,""],["2026-12-01","2026-12-01-0031",6.8,2,1,0,0,0,1,0.5084,""],["2026-12-01","2026-12-01-0037",8.02,2,1,1,0,0,0,0.7089,""],["2026-12-01","2026-12-01-0038",7.81,2,1,0,0,0,1,0.5169,""],["2026-12-01","2026-12-01-0042",10.41,1,0,0,0,0,1,0.6791,""],["2026-12-01","2026-12-01-0043",13.1,2,1,0,0,0,0,0.5482,""],["2026-12-01","2026-12-01-0045",8.45,2,1,1,0,0,0,0.7115,""],["2026-12-01","2026-12-01-0046",7.66,2,1,1,0,0,0,0.7065,""],["2026-12-01","2026-12-01-0048",11.37,2,1,1,0,0,1,0.7261,""],["2026-12-01","2026-12-01-0054",11.56,2,1,1,0,0,1,0.7269,""],["2026-12-01","2026-12-01-0055",9.47,2,1,1,0,0,1,0.7172,""],["2026-12-01","2026-12-01-0059",7.75,2,1,1,0,0,0,0.7072,""],["2026-12-01","2026-12-01-0061",14.11,2,1,1,0,0,1,0.7365,""],["2026-12-01","2026-12-01-0065",13.87,2,1,0,0,0,1,0.5517,""],["2026-12-01","2026-12-01-0069",14.57,2,1,0,0,0,0,0.5546,""],["2026-12-01","2026-12-01-0075",16.57,3,2,2,0,0,1,0.7653,""],["2026-12-01","2026-12-01-0143",4.04,1,0,0,0,0,0,0.6269,""],["2026-12-01","2026-12-01-0147",7.75,1,0,0,0,0,0,0.6632,""],["2026-12-01","2026-12-01-0149",4.26,1,0,0,0,0,0,0.6299,""],["2026-12-01","2026-12-01-0157",6.53,1,0,0,0,0,0,0.6538,""],["2026-12-01","2026-12-01-0159",5.37,1,0,0,0,0,1,0.643,"FLAG_ON"],["2026-12-01","2026-12-01-0160",7.47,1,0,0,0,0,1,0.6612,""],["2026-12-01","2026-12-01-0166",5.5,1,0,0,0,0,1,0.6443,""],["2026-12-01","2026-12-01-0167",11.0,2,1,1,0,0,0,0.7245,""],["2026-12-01","2026-12-01-0168",9.33,2,1,1,0,0,1,0.7164,""],["2026-12-01","2026-12-01-0170",7.97,2,1,1,0,0,1,0.7086,""],["2026-12-01","2026-12-01-0171",7.31,2,1,1,0,0,1,0.7042,""],["2026-12-01","2026-12-01-0174",8.59,1,0,0,0,0,1,0.6688,""],["2026-12-01","2026-12-01-0180",10.33,2,1,1,0,0,0,0.7214,""],["2026-12-01","2026-12-01-0181",8.08,2,1,0,0,0,0,0.5189,""],["2026-12-01","2026-12-01-0184",9.01,2,1,1,0,0,0,0.7147,""],["2026-12-01","2026-12-01-0185",12.94,2,1,0,0,0,1,0.5475,""],["2026-12-01","2026-12-01-0186",11.47,2,1,1,0,0,1,0.7265,""],["2026-12-01","2026-12-01-0193",6.36,1,0,0,0,0,1,0.6524,""],["2026-12-01","2026-12-01-0199",8.35,2,1,1,0,0,0,0.7109,""],["2026-12-01","2026-12-01-0200",8.72,2,1,0,0,0,0,0.5235,""],["2026-12-01","2026-12-01-0216",18.8,5,4,2,0,0,1,0.5712,""],["2026-12-01","2026-12-01-0221",14.5,3,2,2,0,0,1,0.7594,""],["2026-12-01","2026-12-01-0254",8.7,2,1,0,0,0,1,0.5234,""],["2026-12-01","2026-12-01-0260",4.9,3,2,2,0,0,1,0.7079,""],["2026-12-01","2026-12-01-0279",12.4,3,2,1,0,0,0,0.5948,""],["2026-12-01","2026-12-01-0280",19.64,3,2,2,0,0,1,0.7727,""],["2026-12-02","2026-12-02-0002",5.56,1,0,0,0,0,0,0.6449,""],["2026-12-02","2026-12-02-0006",7.32,1,0,0,0,0,1,0.6601,""],["2026-12-02","2026-12-02-0007",9.01,1,0,0,0,0,1,0.6714,""],["2026-12-02","2026-12-02-0009",4.11,1,0,0,0,0,0,0.6279,""],["2026-12-02","2026-12-02-0011",5.04,1,0,0,0,0,1,0.6394,""],["2026-12-02","2026-12-02-0012",10.98,2,1,1,0,0,1,0.7244,""],["2026-12-02","2026-12-02-0013",8.86,1,0,0,0,0,0,0.6705,""],["2026-12-02","2026-12-02-0014",8.89,1,0,0,0,0,0,0.6707,""],["2026-12-02","2026-12-02-0015",5.25,1,0,0,0,0,1,0.6417,""],["2026-12-02","2026-12-02-0016",9.93,2,1,1,0,0,1,0.7195,""],["2026-12-02","2026-12-02-0018",10.28,2,1,0,0,0,1,0.5336,""],["2026-12-02","2026-12-02-0019",8.05,1,0,0,0,0,1,0.6653,""],["2026-12-02","2026-12-02-0020",8.56,1,0,0,0,0,1,0.6686,""],["2026-12-02","2026-12-02-0023",7.75,1,0,0,0,0,0,0.6633,""],["2026-12-02","2026-12-02-0024",7.94,1,0,0,0,0,0,0.6646,""],["2026-12-02","2026-12-02-0027",7.24,2,1,1,0,0,1,0.7037,""],["2026-12-02","2026-12-02-0030",10.76,2,1,1,0,0,0,0.7234,""],["2026-12-02","2026-12-02-0032",13.43,2,1,1,0,0,1,0.7341,""],["2026-12-02","2026-12-02-0070",18.06,3,2,2,0,0,0,0.7691,""],["2026-12-02","2026-12-02-0090",3.99,1,0,0,0,0,0,0.6262,""],["2026-12-02","2026-12-02-0092",5.77,1,0,0,0,0,0,0.647,""],["2026-12-02","2026-12-02-0097",4.72,1,0,0,0,0,0,0.6358,""],["2026-12-02","2026-12-02-0098",7.86,1,0,0,0,0,1,0.664,""],["2026-12-02","2026-12-02-0099",4.88,1,0,0,0,0,0,0.6377,""],["2026-12-02","2026-12-02-0102",7.96,1,0,0,0,0,0,0.6647,""],["2026-12-02","2026-12-02-0103",5.47,1,0,0,0,0,1,0.644,""],["2026-12-02","2026-12-02-0104",7.07,1,0,0,0,0,1,0.6582,""],["2026-12-02","2026-12-02-0109",7.8,2,1,0,0,0,0,0.5168,""],["2026-12-02","2026-12-02-0110",9.33,1,0,0,0,0,0,0.6733,""],["2026-12-02","2026-12-02-0113",6.48,2,1,1,0,0,0,0.6981,""],["2026-12-02","2026-12-02-0114",3.67,1,0,0,0,0,0,0.6215,""],["2026-12-02","2026-12-02-0118",8.94,2,1,1,0,0,0,0.7143,""],["2026-12-02","2026-12-02-0119",8.99,1,0,0,0,0,0,0.6713,""],["2026-12-02","2026-12-02-0120",4.94,2,1,1,0,0,0,0.684,""],["2026-12-02","2026-12-02-0121",7.44,1,0,0,0,0,0,0.661,"FLAG_ON"],["2026-12-02","2026-12-02-0124",15.19,1,0,0,0,0,1,0.6988,""],["2026-12-02","2026-12-02-0125",12.99,2,1,1,0,0,0,0.7325,""],["2026-12-02","2026-12-02-0128",8.56,2,1,1,0,0,1,0.7122,""],["2026-12-02","2026-12-02-0130",11.18,1,0,0,0,0,1,0.6828,""],["2026-12-02","2026-12-02-0134",8.08,1,0,0,0,0,0,0.6655,""],["2026-12-02","2026-12-02-0135",8.79,2,1,1,0,0,1,0.7135,""],["2026-12-02","2026-12-02-0136",7.51,2,1,1,0,0,0,0.7055,""],["2026-12-02","2026-12-02-0139",10.23,2,1,0,0,0,1,0.5332,""],["2026-12-02","2026-12-02-0140",15.33,1,0,0,0,0,1,0.6993,""],["2026-12-02","2026-12-02-0146",12.27,2,1,1,0,0,1,0.7298,""],["2026-12-02","2026-12-02-0151",16.82,2,1,1,0,0,1,0.7447,""],["2026-12-02","2026-12-02-0157",14.96,2,1,1,0,0,1,0.7392,""],["2026-12-02","2026-12-02-0215",12.42,2,1,1,0,0,1,0.7304,""],["2026-12-02","2026-12-02-0231",15.41,4,3,2,0,0,0,0.6347,""],["2026-12-02","2026-12-02-0235",18.53,4,3,2,0,0,0,0.645,""],["2026-12-03","2026-12-03-0004",7.34,4,3,2,0,0,1,0.5918,""],["2026-12-03","2026-12-03-0008",8.68,1,0,0,0,0,1,0.6693,""],["2026-12-03","2026-12-03-0009",13.11,3,2,1,0,0,1,0.5981,""],["2026-12-03","2026-12-03-0016",13.71,2,1,0,0,0,0,0.551,""],["2026-12-03","2026-12-03-0021",16.55,2,1,1,0,0,1,0.7439,""],["2026-12-03","2026-12-03-0034",22.43,4,3,2,0,0,1,0.6556,""],["2026-12-03","2026-12-03-0036",11.84,5,4,4,0,0,1,0.7719,""],["2026-12-03","2026-12-03-0040",23.19,2,1,1,0,0,0,0.7592,""],["2026-12-03","2026-12-03-0045",10.53,2,1,1,0,0,1,0.7224,""],["2026-12-03","2026-12-03-0046",18.61,4,3,1,0,0,1,0.5421,""],["2026-12-03","2026-12-03-0047",8.38,1,0,0,0,0,1,0.6675,""],["2026-12-04","2026-12-04-0002",4.36,1,0,0,0,0,0,0.6313,""],["2026-12-04","2026-12-04-0004",8.61,1,0,0,0,0,0,0.6689,""],["2026-12-04","2026-12-04-0005",8.48,1,0,0,0,0,1,0.6681,""],["2026-12-04","2026-12-04-0009",6.4,1,0,0,0,0,0,0.6528,""],["2026-12-04","2026-12-04-0010",6.6,1,0,0,0,0,0,0.6544,""],["2026-12-04","2026-12-04-0012",4.11,1,0,0,0,0,0,0.6279,""],["2026-12-04","2026-12-04-0013",4.7,1,0,0,0,0,1,0.6355,""],["2026-12-04","2026-12-04-0014",5.8,1,0,0,0,0,1,0.6473,""],["2026-12-04","2026-12-04-0016",11.96,1,0,0,0,0,1,0.6864,""],["2026-12-04","2026-12-04-0018",4.31,1,0,0,0,0,0,0.6306,""],["2026-12-04","2026-12-04-0023",8.77,2,1,1,0,0,0,0.7134,""],["2026-12-04","2026-12-04-0027",7.39,2,1,1,0,0,1,0.7047,""],["2026-12-04","2026-12-04-0028",9.36,2,1,1,0,0,1,0.7166,""],["2026-12-04","2026-12-04-0030",10.42,2,1,0,0,0,0,0.5344,""],["2026-12-04","2026-12-04-0033",10.64,1,0,0,0,0,0,0.6803,""],["2026-12-04","2026-12-04-0035",14.36,1,0,0,0,0,0,0.6959,""],["2026-12-04","2026-12-04-0036",10.08,2,1,0,0,0,0,0.5324,""],["2026-12-04","2026-12-04-0037",6.13,2,1,0,0,0,0,0.5021,""],["2026-12-04","2026-12-04-0041",10.98,2,1,1,0,0,1,0.7244,""],["2026-12-04","2026-12-04-0044",13.71,1,0,0,0,0,0,0.6935,""],["2026-12-04","2026-12-04-0048",13.7,1,0,0,0,0,1,0.6935,""],["2026-12-04","2026-12-04-0049",11.03,2,1,0,0,0,0,0.5378,""],["2026-12-04","2026-12-04-0058",11.87,2,1,1,0,0,1,0.7282,""],["2026-12-04","2026-12-04-0062",13.94,2,1,0,0,0,0,0.5519,""],["2026-12-04","2026-12-04-0080",24.78,1,0,0,0,0,0,0.7233,""],["2026-12-04","2026-12-04-0085",17.08,2,1,1,0,0,0,0.7454,""],["2026-12-04","2026-12-04-0140",8.78,3,2,1,0,0,0,0.5744,""],["2026-12-04","2026-12-04-0142",15.1,4,3,3,0,0,1,0.7742,""],["2026-12-04","2026-12-04-0143",23.27,2,1,1,0,0,1,0.7594,""],["2026-12-04","2026-12-04-0147",8.29,3,2,1,0,0,0,0.571,""],["2026-12-04","2026-12-04-0153",6.42,5,4,3,0,0,1,0.6014,""],["2026-12-04","2026-12-04-0156",16.16,2,1,1,0,0,1,0.7428,""],["2026-12-04","2026-12-04-0157",12.84,2,1,0,0,0,1,0.547,""],["2026-12-04","2026-12-04-0168",11.21,3,2,2,0,0,1,0.7478,"FLAG_ON"],["2026-12-04","2026-12-04-0175",7.02,1,0,0,0,0,1,0.6578,""],["2026-12-04","2026-12-04-0186",15.74,2,1,0,0,0,1,0.5592,""],["2026-12-05","2026-12-05-0008",11.6,1,0,0,0,1,1,0.7482,""],["2026-12-05","2026-12-05-0014",19.77,2,1,0,0,1,1,0.6473,""],["2026-12-05","2026-12-05-0019",13.62,3,2,1,0,1,1,0.6726,""],["2026-12-05","2026-12-05-0021",8.38,2,1,1,0,1,0,0.771,""],["2026-12-05","2026-12-05-0022",16.21,2,1,1,0,1,0,0.7981,""],["2026-12-05","2026-12-05-0025",14.51,2,1,1,0,1,1,0.7937,""],["2026-12-05","2026-12-05-0029",18.65,4,3,3,0,1,1,0.8316,""],["2026-12-05","2026-12-05-0031",30.98,2,1,1,0,1,1,0.8224,""],["2026-12-05","2026-12-05-0032",33.9,2,1,0,0,1,0,0.6766,""],["2026-12-05","2026-12-05-0039",19.53,3,2,1,0,1,1,0.6917,""],["2026-12-05","2026-12-05-0041",18.86,2,1,1,0,1,1,0.804,""],["2026-12-05","2026-12-05-0047",30.08,2,1,1,0,1,1,0.8213,""],["2026-12-05","2026-12-05-0058",14.55,2,1,1,0,1,1,0.7939,""],["2026-12-05","2026-12-05-0060",9.76,3,2,2,0,1,1,0.7968,""],["2026-12-05","2026-12-05-0062",8.05,4,3,3,0,1,1,0.8009,""],["2026-12-05","2026-12-05-0071",12.94,1,0,0,0,1,1,0.7532,""],["2026-12-05","2026-12-05-0079",20.58,1,0,0,0,1,0,0.7736,""],["2026-12-05","2026-12-05-0085",13.18,3,2,2,0,1,1,0.8084,""],["2026-12-05","2026-12-05-0086",23.74,4,3,1,0,1,1,0.6321,""],["2026-12-05","2026-12-05-0091",18.53,3,2,1,0,1,0,0.6889,""],["2026-12-05","2026-12-05-0093",12.38,3,2,0,0,1,1,0.5446,""],["2026-12-05","2026-12-05-0101",8.92,3,2,2,0,1,1,0.7933,""],["2026-12-05","2026-12-05-0108",6.82,2,1,1,0,1,1,0.762,""],["2026-12-05","2026-12-05-0115",10.89,3,2,1,0,1,1,0.6605,""],["2026-12-05","2026-12-05-0116",16.13,1,0,0,0,1,1,0.7631,""],["2026-12-05","2026-12-05-0117",10.52,4,3,3,0,1,1,0.8111,""],["2026-12-05","2026-12-05-0123",14.06,2,1,1,0,1,1,0.7925,""],["2026-12-05","2026-12-05-0135",21.35,2,1,0,0,1,0,0.6515,""],["2026-12-05","2026-12-05-0137",10.43,3,2,1,0,1,1,0.6581,""],["2026-12-05","2026-12-05-0138",14.41,3,2,1,0,1,1,0.6756,""],["2026-12-05","2026-12-05-0155",5.8,1,0,0,0,1,1,0.7152,""],["2026-12-05","2026-12-05-0158",4.89,4,3,2,0,1,0,0.6424,""],["2026-12-05","2026-12-05-0159",5.36,1,0,0,0,1,1,0.7112,""],["2026-12-05","2026-12-05-0163",6.22,2,1,0,0,1,1,0.5806,""],["2026-12-05","2026-12-05-0172",18.68,5,4,3,0,1,1,0.7281,""],["2026-12-05","2026-12-05-0173",3.82,1,0,0,0,1,0,0.694,""],["2026-12-05","2026-12-05-0183",23.76,2,1,1,0,1,1,0.8127,""],["2026-12-05","2026-12-05-0188",13.01,5,4,4,0,1,0,0.8257,""],["2026-12-05","2026-12-05-0192",5.9,2,1,1,0,1,1,0.7555,""],["2026-12-05","2026-12-05-0196",11.41,4,3,2,0,1,0,0.6883,""],["2026-12-05","2026-12-05-0197",7.72,2,1,1,0,1,1,0.7675,""],["2026-12-05","2026-12-05-0208",16.77,1,0,0,0,1,0,0.7648,""],["2026-12-05","2026-12-05-0211",12.58,1,0,0,0,1,0,0.7519,""],["2026-12-05","2026-12-05-0212",5.35,1,0,0,0,1,0,0.7111,""],["2026-12-05","2026-12-05-0213",12.74,3,2,2,0,1,1,0.8071,""],["2026-12-05","2026-12-05-0214",18.03,4,3,3,0,1,1,0.8304,""],["2026-12-05","2026-12-05-0218",7.03,1,0,0,0,1,1,0.7246,""],["2026-12-05","2026-12-05-0219",10.46,2,1,1,0,1,1,0.7804,""],["2026-12-05","2026-12-05-0221",20.09,2,1,1,0,1,1,0.8064,""],["2026-12-05","2026-12-05-0225",13.72,2,1,1,0,1,1,0.7915,""],["2026-12-05","2026-12-05-0235",11.94,1,0,0,0,1,0,0.7496,""],["2026-12-05","2026-12-05-0239",16.21,3,2,2,0,1,1,0.8161,""],["2026-12-05","2026-12-05-0242",18.4,3,2,2,0,1,0,0.8207,""],["2026-12-05","2026-12-05-0243",8.66,1,0,0,0,1,1,0.7346,""],["2026-12-05","2026-12-05-0256",11.57,3,2,2,1,1,1,0.8172,""],["2026-12-05","2026-12-05-0262",14.92,3,2,2,1,1,1,0.8263,""],["2026-12-05","2026-12-05-0277",6.61,4,3,3,1,1,0,0.8075,""],["2026-12-05","2026-12-05-0278",12.18,3,2,1,1,1,0,0.6862,""]];   // [date, cycle_id, dwell_min, order_k, prior_n, prior_correct, late, weekend, y, e_python, expected_event]
+const FAST = new URLSearchParams(location.search).has('fast');   // test only
+const IV = FAST ? 400 : 20000, AD = FAST ? 100 : 2000, WAIT = FAST ? 2000 : 8000;
+const LINES = [];            // [pc_iso_time, kind, text]
+let port = null, writer = null, reader = null, buf = '';
+const $ = id => document.getElementById(id);
+const st = { loop:0, hb:0, err:0, infer:[], tapq:[], led:0, uptime:null };
+const run = { on:false, i:0, phase:0, t0:0, nextAt:0, lastTick:0, maxDiff:0, devFlags:0, expFlags:0, sentCid:null };
+
+function nowIso() { const d = new Date(); return new Date(d - d.getTimezoneOffset()*60000).toISOString().replace('Z',''); }
+function median(a) { if (!a.length) return null; const s = [...a].sort((x,y)=>x-y); return s[Math.floor(s.length/2)]; }
+function addLine(kind, text) {
+  LINES.push([nowIso(), kind, text]);
+  const el = $('log'); const div = document.createElement('div');
+  div.className = kind; div.textContent = text; el.appendChild(div);
+  while (el.childNodes.length > 600) el.removeChild(el.firstChild);
+  el.scrollTop = el.scrollHeight;
+}
+function setLed(on) {
+  st.led = on ? 1 : 0; $('bulb').classList.toggle('on', !!on);
+  $('ledTxt').textContent = on ? 'LED 켜짐 — 확인 필요 표시' : 'LED 꺼짐';
+}
+function refresh() {
+  $('kLoop').textContent = st.loop; $('kHb').textContent = st.hb; $('kErr').textContent = st.err;
+  const mi = median(st.infer), mt = median(st.tapq);
+  $('kInfer').textContent = mi == null ? '–' : mi; $('kTapQuiz').textContent = mt == null ? '–' : mt;
+  if (st.uptime != null) { const m = Math.floor(st.uptime/60); $('kUp').textContent = m + '분 ' + (st.uptime%60) + '초'; }
+}
+function onDeviceLine(line) {
+  const c = line.split(',');
+  let kind = 'TXT';
+  if (c[0] === 'LOOP' && c.length >= 24) {
+    kind = 'LOOP'; st.loop++;
+    const infer = +c[10], tapq = +c[11]; if (infer > 0) st.infer.push(infer); if (c[23] !== 'replay' && tapq >= 0) st.tapq.push(tapq);
+    setLed(c[18] === '1');
+    if (run.on && c[23] === 'replay' && c[3] === run.sentCid) {
+      const r = REPLAY[run.i]; const d = Math.abs(+c[9] - r[9]); run.maxDiff = Math.max(run.maxDiff, d);
+      if (c[19] === 'FLAG_ON') run.devFlags++; if (r[10] === 'FLAG_ON') run.expFlags++;
+      run.i++; run.phase = 0; run.sentCid = null; updateRun();
+    }
+  } else if (c[0] === 'HB') { kind = 'HB'; st.hb++; st.uptime = +c[2]; setLed(c[9] === '1'); }
+  else if (c[0] === 'ERR') { kind = 'ERR'; st.err++; }
+  else if (c[0] === 'RESET' || c[0] === 'BOOT') { kind = 'HB'; if (c[0] === 'RESET') setLed(false); }
+  addLine(kind, line); refresh();
+}
+async function connect() {
+  if (!('serial' in navigator)) { alert('이 브라우저는 시리얼 연결을 지원하지 않아요. Chrome으로 열어 주세요.'); return; }
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 115200 });
+    writer = port.writable.getWriter();
+    $('dot').classList.add('on'); $('connTxt').textContent = '연결됨'; $('btnConn').disabled = true;
+    addLine('NOTE', '== ' + nowIso() + ' ESP32 연결');
+    readLoop();
+  } catch (e) { alert('연결 실패: ' + e.message); }
+}
+async function readLoop() {
+  const dec = new TextDecoder();
+  try {
+    reader = port.readable.getReader();
+    while (true) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let k; while ((k = buf.indexOf('\n')) >= 0) { const l = buf.slice(0, k).replace(/\r$/, ''); buf = buf.slice(k + 1); if (l.length) onDeviceLine(l); }
+    }
+  } catch (e) { addLine('ERR', '!! 시리얼 끊김: ' + e.message); }
+  $('dot').classList.remove('on'); $('connTxt').textContent = '연결 끊김'; $('btnConn').disabled = false;
+  if (run.on) $('runWarn').textContent = 'ESP32 연결이 끊겼어요. 케이블을 확인하고 다시 연결한 뒤 "무인 가동 시작"을 누르면 이어서 진행해요.';
+}
+async function send(cmd, quiet) {
+  if (!writer) { alert('먼저 ESP32를 연결하세요.'); return false; }
+  await writer.write(new TextEncoder().encode(cmd + '\n'));
+  if (!quiet) addLine('SENT', '> ' + cmd);
+  return true;
+}
+function note(text) { addLine('NOTE', '## ' + nowIso().slice(11, 19) + '  ' + text); }
+
+// ---- 60-minute run: a worker ticks every 250 ms so a background tab does not slow it down ----
+const worker = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),250)'], { type:'text/javascript' })));
+worker.onmessage = tick;
+let lastDay = null, busy = false;
+async function tick() {
+  if (!run.on || busy) return;
+  busy = true;
+  try { await step(); } finally { busy = false; }
+}
+async function step() {
+  const t = Date.now();
+  if (run.lastTick && t - run.lastTick > 5000) $('runWarn').textContent = '타이머가 ' + Math.round((t - run.lastTick)/1000) + '초 멈췄었어요. 이 창을 맨 앞에 두세요.';
+  run.lastTick = t; updateRun();
+  if (run.i >= REPLAY.length) { finishRun(); return; }
+  const r = REPLAY[run.i];
+  if (run.phase === 0 && t >= run.nextAt) {
+    if (r[0] !== lastDay) { lastDay = r[0]; await send('z', true); addLine('NOTE', '## 무인 가동: 새 날 ' + r[0] + ' 시작 (초기화)'); }
+    run.sentCid = r[1]; run.phase = 1; run.answerAt = t + AD; run.nextAt = t + IV;   // state first, then send
+    await send(`f,${r[2]},${r[3]},${r[4]},${r[5]},${r[6]},${r[7]},${r[1]}`, false);
+  } else if (run.phase === 1 && t >= run.answerAt) {
+    run.phase = 2; run.waitUntil = t + WAIT;                                          // the LOOP reply may arrive during the send
+    await send(r[8] === 1 ? '1' : '3', false);
+  } else if (run.phase === 2 && t >= run.waitUntil) {
+    addLine('ERR', '!! ' + r[1] + ' 에 대한 LOOP 줄이 8초 안에 안 왔어요 (건너뜀)');
+    run.i++; run.phase = 0; run.sentCid = null;
+  }
+}
+function updateRun() {
+  $('rSent').textContent = run.i + ' / ' + REPLAY.length;
+  $('prog').style.width = (100 * run.i / REPLAY.length) + '%';
+  $('rDiff').textContent = run.i ? run.maxDiff.toFixed(5) : '–';
+  $('rFlag').textContent = run.devFlags + ' / ' + run.expFlags;
+  if (run.t0) $('rTime').textContent = Math.floor((Date.now() - run.t0)/60000) + '분';
+}
+let wakeLock = null;
+async function startRun() {
+  if (!writer) { alert('먼저 ESP32를 연결하세요.'); return; }
+  if (!run.t0) { run.t0 = Date.now(); note('60분 무인 가동 시작 (재생 ' + REPLAY.length + '건, 20초 간격)'); }
+  else note('60분 무인 가동 이어서 시작 (' + run.i + '번째부터)');
+  run.on = true; run.phase = 0; run.nextAt = 0; run.lastTick = 0; lastDay = run.i ? REPLAY[run.i - 1][0] : null;
+  $('btnRun').disabled = true; $('btnStop').disabled = false; $('runTxt').textContent = '진행 중'; $('runWarn').textContent = '';
+  try { wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+}
+function stopRun() { run.on = false; $('btnRun').disabled = false; $('btnStop').disabled = true; $('runTxt').textContent = '멈춤'; note('60분 무인 가동 멈춤 (' + run.i + '건까지)'); }
+function finishRun() {
+  run.on = false; $('btnRun').disabled = true; $('btnStop').disabled = true; $('runTxt').textContent = '끝';
+  note(`60분 무인 가동 끝: ${run.i}건, ${Math.round((Date.now()-run.t0)/60000)}분, 확률 차이 최대 ${run.maxDiff.toFixed(5)}, LED 켜짐 ESP32 ${run.devFlags} / 예상 ${run.expFlags}, ERR ${st.err}`);
+  send('s', false);
+  if (wakeLock) { wakeLock.release(); wakeLock = null; }
+  alert('무인 가동이 끝났어요. "기록 저장"을 눌러 CSV를 저장하세요.');
+}
+function save() {
+  const esc = s => '"' + String(s).replace(/"/g, '""') + '"';
+  const csv = 'pc_time,kind,line\n' + LINES.map(l => l.map(esc).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type:'text/csv' }));
+  const d = new Date(); const p = n => String(n).padStart(2, '0');
+  a.download = `G27_실측기록_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.csv`;
+  a.click();
+}
+$('btnConn').onclick = connect; $('btnSave').onclick = save;
+$('btnSend').onclick = () => { const v = $('cmd').value.trim(); if (v) { send(v); $('cmd').value = ''; } };
+$('cmd').onkeydown = e => { if (e.key === 'Enter') $('btnSend').click(); };
+document.querySelectorAll('[data-cmd]').forEach(b => b.onclick = () => send(b.dataset.cmd));
+document.querySelectorAll('.note').forEach(b => b.onclick = () => note(b.dataset.note));
+$('btnMemo').onclick = () => { const v = $('memo').value.trim(); if (v) { note(v); $('memo').value = ''; } };
+$('memo').onkeydown = e => { if (e.key === 'Enter') $('btnMemo').click(); };
+$('btnRun').onclick = startRun; $('btnStop').onclick = stopRun;
+window.onbeforeunload = () => LINES.length > 5 ? '저장하지 않은 기록이 있어요.' : undefined;
+updateRun();
+</script>
+</body>
+</html>

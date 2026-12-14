@@ -1,0 +1,439 @@
+{
+ "session": "S4",
+ "n_answers": 1050,
+ "n_children": 258,
+ "base_rate": 0.561,
+ "brier": {
+  "model_v3": {
+   "value": 0.2214,
+   "ci95": [
+    0.2108,
+    0.2316
+   ]
+  },
+  "model_v2": {
+   "value": 0.2098,
+   "ci95": [
+    0.1989,
+    0.2211
+   ]
+  },
+  "model_v1": {
+   "value": 0.2211,
+   "ci95": [
+    0.211,
+    0.2313
+   ]
+  },
+  "B0_station_mean": {
+   "value": 0.2454,
+   "ci95": [
+    0.2333,
+    0.258
+   ]
+  },
+  "B1_station_x_timeslot": {
+   "value": 0.2276,
+   "ci95": [
+    0.2172,
+    0.238
+   ]
+  },
+  "B1a_age_x_station_reference": {
+   "value": 0.2215,
+   "ci95": [
+    0.2113,
+    0.2318
+   ]
+  }
+ },
+ "delta": {
+  "B0_station_mean_minus_model_v3": {
+   "value": 0.024,
+   "ci95": [
+    0.016,
+    0.0323
+   ],
+   "p5": 0.0173,
+   "reject_H0_alpha05": true,
+   "share_boot_le_0": 0.0
+  },
+  "B1_station_x_timeslot_minus_model_v3": {
+   "value": 0.0062,
+   "ci95": [
+    0.0004,
+    0.0119
+   ],
+   "p5": 0.0013,
+   "reject_H0_alpha05": true,
+   "share_boot_le_0": 0.017
+  },
+  "B1a_age_x_station_reference_minus_model_v3": {
+   "value": 0.0001,
+   "ci95": [
+    -0.0061,
+    0.0071
+   ],
+   "p5": -0.0049,
+   "reject_H0_alpha05": false,
+   "share_boot_le_0": 0.483
+  },
+  "model_v1_minus_model_v3": {
+   "value": -0.0003,
+   "ci95": [
+    -0.0066,
+    0.0064
+   ],
+   "p5": -0.0054,
+   "reject_H0_alpha05": false,
+   "share_boot_le_0": 0.549
+  },
+  "model_v2_minus_model_v3": {
+   "value": -0.0115,
+   "ci95": [
+    -0.0168,
+    -0.006
+   ],
+   "p5": -0.016,
+   "reject_H0_alpha05": false,
+   "share_boot_le_0": 1.0
+  }
+ },
+ "calibration": [
+  {
+   "bin": 2,
+   "n": 23,
+   "mean_pred": 0.266,
+   "obs": 0.217
+  },
+  {
+   "bin": 3,
+   "n": 101,
+   "mean_pred": 0.363,
+   "obs": 0.267
+  },
+  {
+   "bin": 4,
+   "n": 84,
+   "mean_pred": 0.452,
+   "obs": 0.405
+  },
+  {
+   "bin": 5,
+   "n": 211,
+   "mean_pred": 0.547,
+   "obs": 0.455
+  },
+  {
+   "bin": 6,
+   "n": 248,
+   "mean_pred": 0.648,
+   "obs": 0.577
+  },
+  {
+   "bin": 7,
+   "n": 284,
+   "mean_pred": 0.748,
+   "obs": 0.708
+  },
+  {
+   "bin": 8,
+   "n": 98,
+   "mean_pred": 0.825,
+   "obs": 0.837
+  }
+ ],
+ "decisions": {
+  "model": {
+   "TP": 1,
+   "FP": 3,
+   "FN": 2,
+   "TN": 19,
+   "false_alarms_per_day": 0.6,
+   "recall": 0.333
+  },
+  "b0": {
+   "TP": 2,
+   "FP": 10,
+   "FN": 1,
+   "TN": 12,
+   "false_alarms_per_day": 2.0,
+   "recall": 0.667
+  },
+  "b1": {
+   "TP": 1,
+   "FP": 3,
+   "FN": 2,
+   "TN": 19,
+   "false_alarms_per_day": 0.6,
+   "recall": 0.333
+  }
+ },
+ "station_days": [
+  {
+   "date": "2026-12-01",
+   "station": "ST1",
+   "label": 0,
+   "n": 55,
+   "model": "2026-12-01T11:14:00",
+   "b0": "2026-12-01T11:04:13",
+   "b1": "2026-12-01T11:14:00"
+  },
+  {
+   "date": "2026-12-01",
+   "station": "ST2",
+   "label": 0,
+   "n": 59,
+   "model": "",
+   "b0": "2026-12-01T10:47:39",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-01",
+   "station": "ST3",
+   "label": 0,
+   "n": 55,
+   "model": "",
+   "b0": "2026-12-01T11:33:11",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-01",
+   "station": "ST4",
+   "label": 1,
+   "n": 54,
+   "model": "2026-12-01T11:39:58",
+   "b0": "2026-12-01T11:03:58",
+   "b1": "2026-12-01T11:39:58"
+  },
+  {
+   "date": "2026-12-01",
+   "station": "ST5",
+   "label": 0,
+   "n": 58,
+   "model": "",
+   "b0": "",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-02",
+   "station": "ST1",
+   "label": 0,
+   "n": 50,
+   "model": "2026-12-02T11:17:38",
+   "b0": "2026-12-02T11:14:27",
+   "b1": "2026-12-02T11:19:56"
+  },
+  {
+   "date": "2026-12-02",
+   "station": "ST2",
+   "label": 1,
+   "n": 52,
+   "model": "",
+   "b0": "2026-12-02T11:30:47",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-02",
+   "station": "ST3",
+   "label": 0,
+   "n": 43,
+   "model": "",
+   "b0": "2026-12-02T11:48:42",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-02",
+   "station": "ST4",
+   "label": 0,
+   "n": 43,
+   "model": "",
+   "b0": "2026-12-02T11:44:27",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-02",
+   "station": "ST5",
+   "label": 0,
+   "n": 48,
+   "model": "",
+   "b0": "",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-03",
+   "station": "ST1",
+   "label": 0,
+   "n": 11,
+   "model": "",
+   "b0": "",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-03",
+   "station": "ST2",
+   "label": 0,
+   "n": 12,
+   "model": "",
+   "b0": "",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-03",
+   "station": "ST3",
+   "label": 0,
+   "n": 12,
+   "model": "",
+   "b0": "",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-03",
+   "station": "ST4",
+   "label": 0,
+   "n": 10,
+   "model": "",
+   "b0": "",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-03",
+   "station": "ST5",
+   "label": 1,
+   "n": 10,
+   "model": "",
+   "b0": "",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-04",
+   "station": "ST1",
+   "label": 0,
+   "n": 36,
+   "model": "2026-12-04T14:47:59",
+   "b0": "2026-12-04T12:00:10",
+   "b1": "2026-12-04T14:47:59"
+  },
+  {
+   "date": "2026-12-04",
+   "station": "ST2",
+   "label": 0,
+   "n": 40,
+   "model": "",
+   "b0": "2026-12-04T11:13:12",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-04",
+   "station": "ST3",
+   "label": 0,
+   "n": 39,
+   "model": "",
+   "b0": "2026-12-04T12:07:58",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-04",
+   "station": "ST4",
+   "label": 0,
+   "n": 38,
+   "model": "",
+   "b0": "",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-04",
+   "station": "ST5",
+   "label": 0,
+   "n": 41,
+   "model": "",
+   "b0": "",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-05",
+   "station": "ST1",
+   "label": 0,
+   "n": 58,
+   "model": "",
+   "b0": "",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-05",
+   "station": "ST2",
+   "label": 0,
+   "n": 59,
+   "model": "",
+   "b0": "2026-12-05T14:08:37",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-05",
+   "station": "ST3",
+   "label": 0,
+   "n": 52,
+   "model": "",
+   "b0": "",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-05",
+   "station": "ST4",
+   "label": 0,
+   "n": 59,
+   "model": "",
+   "b0": "",
+   "b1": ""
+  },
+  {
+   "date": "2026-12-05",
+   "station": "ST5",
+   "label": 0,
+   "n": 56,
+   "model": "",
+   "b0": "",
+   "b1": ""
+  }
+ ],
+ "replay_matches_live": true,
+ "hint_before_after": [
+  {
+   "date": "2026-12-01",
+   "station": "ST1",
+   "label": 0,
+   "acc_before": 0.382,
+   "n_before": 34,
+   "acc_after": 0.667,
+   "n_after": 21
+  },
+  {
+   "date": "2026-12-01",
+   "station": "ST4",
+   "label": 1,
+   "acc_before": 0.235,
+   "n_before": 34,
+   "acc_after": 0.2,
+   "n_after": 20
+  },
+  {
+   "date": "2026-12-02",
+   "station": "ST1",
+   "label": 0,
+   "acc_before": 0.4,
+   "n_before": 35,
+   "acc_after": 0.667,
+   "n_after": 15
+  },
+  {
+   "date": "2026-12-04",
+   "station": "ST1",
+   "label": 0,
+   "acc_before": 0.441,
+   "n_before": 34,
+   "acc_after": 1.0,
+   "n_after": 2
+  }
+ ],
+ "fail_safe_cycles": 1
+}
