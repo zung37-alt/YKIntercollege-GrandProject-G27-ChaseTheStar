@@ -1,0 +1,9 @@
+# confidential museum statistics (NDA) - never commit
+sim/institutional_params.py
+# runtime data from the presentation server (contains names typed at the desk)
+launchpad/data/*.db*
+launchpad/backup/
+__pycache__/
+*.pyc
+device/esp32/harness
+.DS_Store
