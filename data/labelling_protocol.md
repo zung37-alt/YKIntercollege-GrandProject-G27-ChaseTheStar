@@ -23,6 +23,12 @@ exhibit content no longer matching the quiz). Otherwise **problem = 0**.
 
 ## 3. Who labels, and the agreement check
 - **Labeller A:** draft labels produced by applying section 2 to every note (`data/labels/make_label_sheet.py`, AI-assisted).
-- **Labeller B:** a team member labels **all 95 rows (100% ≥ the 10% required)** in `label_B`, without looking at `label_A`.
-- Run `python data/labels/agreement.py` → percentage agreement and Cohen's kappa; every disagreement is
-  discussed by A's reviewer and B, and the agreed value is the final label. Record the numbers in the report (Section 4).
+- **Labellers B and C:** two team members, Lim Jeongwon (`label_B`) and Lim Jeongtaek (`label_C`), each labelled on a
+  separate sheet, without seeing `label_A` or each other's labels, the **18 station-days whose staff note reports anything**
+  (18 of 95 = 19%, above the 10% required). The other 77 notes read "특이사항 없음" (nothing to report).
+  Lim Jeongtaek sent his labels by message; they were entered as given.
+- Run `python data/labels/agreement.py` → percentage agreement and Cohen's kappa for each pair, and every disagreement.
+- **Result (14 Dec 2026):** B vs C 17/18 (94.4%), kappa 0.88; B vs A 18/18; C vs A 17/18 (kappa 0.88).
+  The one disagreement, 2026-11-21 ST4 "텐트 지퍼 고장 신고, 체험에는 지장 없음" (B 0, C 1, A 0), is decided by
+  section 2 (a fault that does not affect the learning element → 0). So the final labels equal `label_A`, and the
+  results in Section 5 of the report are unchanged.
