@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SangSang Launchpad 퇴장 카운터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap">
+<style>
+/* VOICE: 입구 매표소와 같은 우주 정거장 말투 — 따뜻하게 축하하고, 덜 끝낸 아이도 기죽지 않게
+   IDEA: 착륙장 — 로켓이 상상별에 내려앉아 깃발을 꽂고, 카운터에서 종이 증서가 나오는 순간
+   PICTURE: 왼쪽 착륙장(내 로켓+깃발), 오른쪽 콘솔(카드→도장 5개→증서), 증서는 금테 종이 한 장
+   COLOUR and TYPE: 매표소와 같은 우주 남색 + 금색, 증서는 크림 종이 + 금테. Jua + Noto Sans KR
+   LAYOUT: 태블릿 가로 2단, 폰은 1단. 증서는 전면 오버레이 + 오른쪽 버튼 */
+:root{--space-0:#0b1030;--space-2:#1d2864;--plum:#2b1f5e;--glass:rgba(255,255,255,.06);--glass-line:rgba(255,255,255,.14);
+  --text:#fff;--sub:#b7bfe2;--muted:#8a93c2;--gold:#f4c74c;--gold-hi:#ffe08a;--gold-deep:#b98a19;--ink:#1f1b1e;--ok:#7fd1a5;--warn:#ffb4a8;
+  --paper:#fffaf0;--paper-ink:#3a2a0c;
+  --fd:"Jua","Noto Sans KR",system-ui,sans-serif;--fb:"Noto Sans KR",system-ui,-apple-system,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--space-0);color:var(--text);font-family:var(--fb);overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+  background-image:radial-gradient(1100px 700px at 12% -5%,var(--space-2),transparent 60%),radial-gradient(900px 640px at 105% 105%,var(--plum),transparent 60%)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.app{min-height:100%;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:18px;padding:18px 16px 22px;user-select:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(160deg,#2f3d8c,#161d55);border:1px solid var(--glass-line)}
+.mark svg{width:30px;height:44px}
+.bn{font-family:var(--fd);font-size:22px;line-height:1.1}
+.bs{font-size:13px;color:var(--sub);font-weight:700}
+.pill{padding:8px 16px;border-radius:999px;background:var(--glass);border:1px solid rgba(244,199,76,.5);font-weight:700;font-size:14px;color:var(--sub)}
+.pill b{color:var(--gold-hi);font-family:var(--fd);font-weight:400;font-size:18px;margin:0 2px}
+.stage{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
+@media (max-width:880px){.stage{grid-template-columns:minmax(0,1fr)}}
+.bay{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--glass-line);min-height:520px;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.015) 62%)}
+.bay-label{position:absolute;top:18px;left:22px;font-size:12px;letter-spacing:.16em;color:var(--muted);font-weight:900}
+.bay svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.bay .rk{position:absolute;left:50%;bottom:31%;width:min(170px,40%);aspect-ratio:260/390;transform:translateX(-62%);filter:drop-shadow(0 18px 18px rgba(0,0,0,.45))}
+.bay .rk svg{width:100%;height:100%;display:block;overflow:visible}
+.bay .rk .rk-flame{display:none}
+.bay .flagpole{position:absolute;left:58%;bottom:36%;width:min(120px,28%);aspect-ratio:120/150}
+.bay .flagpole svg{width:100%;height:100%}
+.wave{transform-origin:0 50%;animation:wave 1.8s ease-in-out infinite}
+@keyframes wave{50%{transform:skewY(-6deg) scaleX(.94)}}
+.console{border-radius:28px;border:1px solid var(--glass-line);padding:26px;display:flex;flex-direction:column;gap:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03))}
+.eyebrow{font-size:12px;letter-spacing:.16em;font-weight:900;color:var(--gold)}
+.q{font-family:var(--fd);font-weight:400;font-size:clamp(28px,3.4vw,42px);margin:4px 0 0;line-height:1.15;text-wrap:balance}
+.lead{color:var(--sub);margin:6px 0 0;font-size:17px;line-height:1.5;font-weight:700}
+.lead b{color:var(--gold-hi)}
+.cw-art{position:relative;width:260px;height:220px;margin:6px auto 0}
+.cw-card{position:absolute;left:50%;top:0;width:160px;height:100px;margin-left:-80px;border-radius:14px;background:linear-gradient(135deg,#ffe08a,#f4c74c 55%,#b98a19);
+  border:3px solid var(--ink);box-shadow:0 14px 24px -8px rgba(0,0,0,.6);animation:dip 1.8s ease-in-out infinite;display:grid;place-items:center;font-family:var(--fd);color:var(--ink);font-size:20px}
+.cw-reader{position:absolute;left:50%;bottom:0;width:220px;height:70px;margin-left:-110px;border-radius:18px;background:linear-gradient(#2f3d8c,#161d55);border:1.5px solid var(--glass-line);display:grid;place-items:center;color:var(--sub);font-weight:900;font-size:13px;letter-spacing:.12em}
+.cw-wave{position:absolute;left:50%;bottom:50px;width:120px;height:40px;margin-left:-60px;border:3px solid rgba(244,199,76,.6);border-bottom:0;border-radius:60px 60px 0 0;animation:pulse 1.4s ease-out infinite;transform-origin:50% 100%}
+@keyframes dip{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(56px) rotate(0)}}
+@keyframes pulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.spin{width:60px;height:60px;border-radius:50%;border:6px solid rgba(255,255,255,.15);border-top-color:var(--gold);animation:spin .8s linear infinite;margin:40px auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.center{text-align:center}
+.stamps{display:grid;gap:8px}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:rgba(10,14,40,.45);border:1px solid var(--glass-line)}
+.st .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px dashed rgba(255,255,255,.3);font-family:var(--fd);color:var(--muted)}
+.st.v .ic{border:0;background:var(--gold);color:var(--ink)}
+.st b{font-family:var(--fd);font-weight:400;font-size:19px}
+.st small{color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap}
+.st.v small{color:var(--ok)}
+.st:not(.v) b{color:var(--sub)}
+.nav{margin-top:auto;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.cta{appearance:none;border:0;font-family:var(--fd);font-size:24px;color:var(--ink);background:linear-gradient(180deg,var(--gold-hi),var(--gold));padding:15px 30px;border-radius:18px;min-height:62px;
+  box-shadow:0 7px 0 var(--gold-deep),0 18px 30px -12px rgba(244,199,76,.55);transition:transform .12s,box-shadow .12s}
+.cta:active{transform:translateY(5px);box-shadow:0 2px 0 var(--gold-deep)}
+.ghost{appearance:none;font-family:var(--fd);font-size:19px;color:var(--sub);padding:13px 20px;border-radius:16px;min-height:56px;background:var(--glass);border:1.5px solid var(--glass-line);box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.ghost:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.big-msg{font-family:var(--fd);font-size:clamp(30px,4vw,46px);line-height:1.15;margin:0}
+.big-msg em{font-style:normal;color:var(--gold)}
+.warn{color:var(--warn)}
+
+/* certificate overlay */
+.overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 40%,#212d70,#06091cF2 72%);overflow:auto}
+.cert-wrap{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;align-items:center;width:min(1080px,100%);animation:rise .5s ease-out}
+@media (max-width:760px){.cert-wrap{grid-template-columns:minmax(0,1fr)}}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+.cert{position:relative;aspect-ratio:1.414/1;background:var(--paper);color:var(--paper-ink);border-radius:6px;padding:3.2%;box-shadow:0 30px 70px -20px #000;container-type:inline-size;transition:transform .9s cubic-bezier(.5,0,.6,1),opacity .9s}
+.cert.printing{transform:translateY(40px) scale(.9);opacity:.15}
+.c-in{position:relative;height:100%;border:2px solid #c9a35e;outline:6px double #e3c07a;outline-offset:-14px;border-radius:4px;padding:5.5cqw 6cqw 4cqw;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.3cqw;
+  background:radial-gradient(70% 50% at 50% 0%,#fff3d6,transparent 70%)}
+.c-top{font:900 1.5cqw/1 var(--fb);letter-spacing:.3em;color:#a07b34}
+.c-title{font:400 5.4cqw/1.05 var(--fd);margin:.4cqw 0 0;color:#3a2a0c}
+.c-rank{font:400 2.4cqw/1 var(--fd);color:#fff;background:linear-gradient(180deg,#e9a23b,#c47a1c);padding:1cqw 3cqw;border-radius:999px;box-shadow:0 .5cqw 0 #8a5410}
+.c-name{font:400 6.2cqw/1.05 var(--fd);color:#1f1606;margin-top:.8cqw;border-bottom:2px solid #e3c07a;padding:0 3cqw .6cqw}
+.c-body{font:700 1.85cqw/1.6 var(--fb);color:#5a4520;max-width:66cqw;margin:.6cqw 0 0;text-wrap:balance;word-break:keep-all}
+.c-stamps{display:flex;gap:2.2cqw;margin-top:auto;justify-content:center}
+.cs{display:flex;flex-direction:column;align-items:center;gap:.6cqw;width:11cqw}
+.cs i{position:relative;width:7.2cqw;height:7.2cqw;border-radius:50%;border:.35cqw dashed #c9a35e;display:grid;place-items:center;font:400 3.2cqw/1 var(--fd);font-style:normal;color:#c9a35e;transform:rotate(-8deg)}
+.cs.v i{border:.45cqw solid #c0392b;color:#c0392b;background:#c0392b0d}
+.cs.c i::after{content:"★";position:absolute;right:-1.2cqw;top:-1cqw;font-size:2.4cqw;color:#e9a23b;transform:rotate(8deg)}
+.cs span{font:700 1.35cqw/1.25 var(--fb);color:#6d5630;word-break:keep-all}
+.c-foot{width:100%;display:flex;justify-content:space-between;align-items:flex-end;font:700 1.55cqw/1.3 var(--fb);color:#7a6236;margin-top:1.2cqw}
+.seal{width:10cqw;height:10cqw}
+.c-rocket{position:absolute;right:4.5cqw;top:6cqw;width:10cqw;aspect-ratio:260/390;transform:rotate(12deg)}
+.c-rocket svg{width:100%;height:100%;overflow:visible}
+.c-rocket .rk-flame{display:none}
+.side{display:flex;flex-direction:column;gap:12px}
+.side .cta,.side .ghost{width:100%;text-align:center}
+.side p{margin:0;font-size:14px;color:var(--sub);font-weight:700;line-height:1.5;min-height:42px}
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#06091ccc;padding:16px}
+.qr-card{background:#fff;color:#1b1b1b;border-radius:22px;padding:22px;width:min(340px,100%);text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.qr-card h3{font:400 24px/1.2 var(--fd);margin:0}
+.qr-card svg{width:200px;height:200px}
+.qr-card p{margin:0;font-size:13px;color:#555;line-height:1.5}
+.qr-card .ghost{color:#333;background:#f1efe9;border-color:#ddd}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="mark" id="mark"></div><div><div class="bn">SangSang Launchpad</div><div class="bs" data-i="sub">탐험 증서 · 퇴장 카운터</div></div></div>
+    <div class="pill"><span data-i="todayA">오늘 발급</span> <b id="certCount">0</b><span data-i="todayB">장</span></div>
+  </header>
+  <main class="stage">
+    <section class="bay" aria-hidden="true">
+      <svg class="scene" viewBox="0 0 400 520" preserveAspectRatio="xMidYMax slice">
+        <defs><radialGradient id="pl" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#ffe3a6"/><stop offset=".5" stop-color="#f4b74c"/><stop offset="1" stop-color="#b9661c"/></radialGradient>
+        <radialGradient id="gl"><stop offset="0" stop-color="#ffd07a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd07a" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="200" cy="760" r="470" fill="url(#gl)"/>
+        <circle cx="200" cy="800" r="440" fill="url(#pl)" stroke="#1f1b1e" stroke-width="4"/>
+        <ellipse cx="120" cy="420" rx="26" ry="8" fill="#b9661c" opacity=".5"/><ellipse cx="300" cy="440" rx="18" ry="6" fill="#b9661c" opacity=".5"/>
+        <g fill="#fff"><circle cx="60" cy="80" r="1.6"/><circle cx="330" cy="60" r="2"/><circle cx="250" cy="140" r="1.3"/><circle cx="90" cy="200" r="1.8"/><circle cx="360" cy="230" r="1.4"/><circle cx="160" cy="40" r="1.2"/></g>
+      </svg>
+      <div class="bay-label" data-i="bay">LANDING BAY · 상상별</div>
+      <div class="flagpole"><svg viewBox="0 0 120 150"><rect x="4" y="6" width="6" height="144" rx="3" fill="#ffe08a" stroke="#1f1b1e" stroke-width="2"/><path class="wave" d="M10 10 C40 2 70 22 112 12 L112 64 C70 74 40 54 10 62 Z" fill="#fffaf0" stroke="#1f1b1e" stroke-width="3"/><path d="M34 26 l4 9 10 1 -8 6 3 10 -9 -5 -9 5 3 -10 -8 -6 10 -1z" fill="#f4c74c"/></svg></div>
+      <div class="rk" id="bayRocket"></div>
+    </section>
+    <section class="console" id="view"></section>
+  </main>
+</div>
+
+<div class="overlay" id="certOv" hidden>
+  <div class="cert-wrap">
+    <div class="cert" id="cert"></div>
+    <aside class="side">
+      <button class="cta" id="bPrint" type="button" data-i="print">증서 출력하기</button>
+      <button class="ghost" id="bQr" type="button" data-i="qr">보호자 폰으로 받기</button>
+      <button class="ghost" id="bReturn" type="button" data-i="ret">카드 반납하고 마치기</button>
+      <p id="sideMsg"></p>
+    </aside>
+  </div>
+</div>
+<div class="modal" id="qrModal" hidden>
+  <div class="qr-card"><h3 data-i="qrT">휴대폰으로 찍어요</h3><div id="qrBox"></div><p data-i="qrNote">예시 QR이에요. 실제 서비스에서는 아이의 탐험 리캡 페이지로 연결돼요.</p><button class="ghost" id="qrClose" type="button" data-i="close">닫기</button></div>
+</div>
+
+<script>
+var RK = (function () {
+  /* SangSang Launchpad cartoon rocket — shared by the ticket desk, stations, big screen and exit counter.
+     RK.svg(shape, color, {deco, flame, face}) -> SVG string.
+     shape: classic | chubby | sleek · color: sunny | coral | sky | mint | lavender | pink
+     deco = correct quiz answers (0-5): 1+ gold belt · 3+ gold fin trim · 5 gold halo + crown star */
+  var INK = '#1f1b1e';
+  var PAL = {
+    sunny: ['#f6c94c', '#ee8a4d'], coral: ['#ef8d84', '#f6c94c'], sky: ['#67aae1', '#f6c94c'],
+    mint: ['#8fd3c1', '#ef8d84'], lavender: ['#a49fe0', '#f2b5c8'], pink: ['#f2b5c8', '#a49fe0']
+  };
+  var SHAPES = {
+    classic: { body: 'M 0 -112 C 46 -76 58 -12 49 80 L -49 80 C -58 -12 -46 -76 0 -112 Z', capY: -50, hx: 24, nose: -112,
+      fins: ['M -45 18 C -86 36 -99 68 -94 100 L -45 76 Z', 'M 45 18 C 86 36 99 68 94 100 L 45 76 Z'], windows: [[0, -4, 28]], nozzle: 56 },
+    chubby: { body: 'M 0 -98 C 66 -86 74 -8 62 80 L -62 80 C -74 -8 -66 -86 0 -98 Z', capY: -52, hx: 32, nose: -98,
+      fins: ['M -58 28 C -94 40 -104 74 -96 102 L -60 80 Z', 'M 58 28 C 94 40 104 74 96 102 L 60 80 Z'], windows: [[0, 4, 33]], nozzle: 64 },
+    sleek: { body: 'M 0 -122 C 30 -92 40 -20 35 80 L -35 80 C -40 -20 -30 -92 0 -122 Z', capY: -66, hx: 17, nose: -122,
+      fins: ['M -33 4 L -86 72 L -84 106 L -34 80 Z', 'M 33 4 L 86 72 L 84 106 L 34 80 Z'], windows: [[0, -22, 22], [0, 32, 12]], nozzle: 44 }
+  };
+  function mix(h, to, t) {
+    var a = parseInt(h.slice(1), 16), b = parseInt(to.slice(1), 16), o = [];
+    for (var s = 16; s >= 0; s -= 8) { var x = (a >> s) & 255, y = (b >> s) & 255; o.push(Math.round(x + (y - x) * t)); }
+    return '#' + o.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
+  }
+  function star(cx, cy, R, r) {
+    var p = [];
+    for (var i = 0; i < 10; i++) { var rr = i % 2 ? r : R, a = (-90 + i * 36) * Math.PI / 180; p.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1)); }
+    return p.join(' ');
+  }
+  var n = 0;
+  function inner(shape, color, opt) {
+    opt = opt || {};
+    var s = SHAPES[shape] || SHAPES.classic, p = PAL[color] || PAL.sky, body = p[0], acc = p[1], u = 'c' + (++n) + Math.random().toString(36).slice(2, 5);
+    var deco = opt.deco || 0, g = [];
+    g.push('<defs><linearGradient id="' + u + 'b" x1="0" x2="1"><stop offset="0" stop-color="' + mix(body, '#ffffff', .4) + '"/><stop offset=".46" stop-color="' + body + '"/><stop offset="1" stop-color="' + mix(body, '#000000', .24) + '"/></linearGradient>' +
+      '<linearGradient id="' + u + 'a" x1="0" x2="1"><stop offset="0" stop-color="' + mix(acc, '#ffffff', .32) + '"/><stop offset=".5" stop-color="' + acc + '"/><stop offset="1" stop-color="' + mix(acc, '#000000', .22) + '"/></linearGradient>' +
+      '<radialGradient id="' + u + 'w" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#eef7ff"/><stop offset=".55" stop-color="#a6cdf2"/><stop offset="1" stop-color="#5c84c2"/></radialGradient>' +
+      '<linearGradient id="' + u + 'n" x1="0" x2="1"><stop offset="0" stop-color="#d9dde9"/><stop offset="1" stop-color="#727a96"/></linearGradient>' +
+      '<radialGradient id="' + u + 'h"><stop offset=".45" stop-color="#ffe08a" stop-opacity=".75"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>' +
+      '<clipPath id="' + u + 'c"><path d="' + s.body + '"/></clipPath></defs>');
+    if (deco >= 5) g.push('<circle cx="0" cy="-10" r="128" fill="url(#' + u + 'h)"/>');
+    if (opt.flame !== false) g.push('<g class="flame rk-flame"><path d="M -22 90 C -26 122 -9 136 0 160 C 9 136 26 122 22 90 Z" fill="#f6a04c" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"/><path d="M -11 92 C -13 114 -4 126 0 140 C 4 126 13 114 11 92 Z" fill="#fde58a"/></g>');
+    g.push('<rect x="' + (-s.nozzle / 2) + '" y="76" width="' + s.nozzle + '" height="18" rx="6" fill="url(#' + u + 'n)" stroke="' + INK + '" stroke-width="5"/>');
+    s.fins.forEach(function (d, i) {
+      g.push('<path d="' + d + '" fill="url(#' + u + 'a)"/>');
+      if (deco >= 3) g.push('<clipPath id="' + u + 'f' + i + '"><path d="' + d + '"/></clipPath><path d="' + d + '" fill="none" stroke="#ffd36b" stroke-width="18" stroke-linejoin="round" clip-path="url(#' + u + 'f' + i + ')"/>');
+      g.push('<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>');
+    });
+    g.push('<path d="' + s.body + '" fill="url(#' + u + 'b)"/>');
+    g.push('<g clip-path="url(#' + u + 'c)"><rect x="-130" y="-140" width="260" height="' + (s.capY + 140) + '" fill="url(#' + u + 'a)"/>' +
+      '<line x1="-130" x2="130" y1="' + s.capY + '" y2="' + s.capY + '" stroke="' + INK + '" stroke-width="5"/>' +
+      (deco >= 1 ? '<rect x="-130" y="40" width="260" height="16" fill="#f4c74c"/><line x1="-130" x2="130" y1="40" y2="40" stroke="' + INK + '" stroke-width="4"/><line x1="-130" x2="130" y1="56" y2="56" stroke="' + INK + '" stroke-width="4"/>' : '') +
+      '<ellipse cx="' + (-s.hx) + '" cy="-4" rx="8" ry="56" fill="#ffffff" opacity=".3"/><rect x="-130" y="58" width="260" height="40" fill="#000000" opacity=".08"/></g>');
+    g.push('<path d="' + s.body + '" fill="none" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>');
+    s.windows.forEach(function (w, i) {
+      var cx = w[0], cy = w[1], r = w[2];
+      g.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="url(#' + u + 'w)" stroke="' + INK + '" stroke-width="6"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r - 6) + '" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2.5"/>');
+      if (i === 0 && opt.face !== false) {
+        var e = r * .11;
+        g.push('<circle cx="' + (cx - r * .32) + '" cy="' + (cy - r * .06) + '" r="' + e + '" fill="' + INK + '"/><circle cx="' + (cx + r * .32) + '" cy="' + (cy - r * .06) + '" r="' + e + '" fill="' + INK + '"/>' +
+          '<path d="M ' + (cx - r * .3) + ' ' + (cy + r * .22) + ' Q ' + cx + ' ' + (cy + r * .52) + ' ' + (cx + r * .3) + ' ' + (cy + r * .22) + '" fill="none" stroke="' + INK + '" stroke-width="' + Math.max(3, r * .12) + '" stroke-linecap="round"/>' +
+          '<ellipse cx="' + (cx - r * .55) + '" cy="' + (cy + r * .22) + '" rx="' + (r * .14) + '" ry="' + (r * .09) + '" fill="#f3a38f" opacity=".75"/><ellipse cx="' + (cx + r * .55) + '" cy="' + (cy + r * .22) + '" rx="' + (r * .14) + '" ry="' + (r * .09) + '" fill="#f3a38f" opacity=".75"/>');
+      }
+      g.push('<path d="M ' + (cx - r * .62) + ' ' + (cy - r * .25) + ' A ' + (r * .7) + ' ' + (r * .7) + ' 0 0 1 ' + (cx - r * .15) + ' ' + (cy - r * .66) + '" fill="none" stroke="#ffffff" stroke-width="' + Math.max(2.5, r * .13) + '" stroke-linecap="round" opacity=".9"/>');
+    });
+    if (deco >= 5) g.push('<polygon points="' + star(0, s.nose - 22, 19, 8) + '" fill="#ffd36b" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>');
+    return g.join('');
+  }
+  function svg(shape, color, opt) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -165 220 335" class="rk-svg" aria-hidden="true">' + inner(shape, color, opt) + '</svg>'; }
+  return { svg: svg, inner: inner, PAL: PAL, SHAPES: SHAPES, mix: mix };
+})();
+</script>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let LANG = 'ko';
+  try { const m = /[?&]lang=(en|ko)/.exec(location.search); if (m) LANG = m[1]; } catch (e) {}
+  const I18N = {
+    ko: { sub: '탐험 증서 · 퇴장 카운터', todayA: '오늘 발급', todayB: '장', bay: 'LANDING BAY · 상상별', print: '증서 출력하기', qr: '보호자 폰으로 받기', ret: '카드 반납하고 마치기',
+      qrT: '휴대폰으로 찍어요', qrNote: '예시 QR이에요. 실제 서비스에서는 아이의 탐험 리캡 페이지로 연결돼요.', close: '닫기',
+      eyebrow: 'EXIT · 퇴장 카운터', idleQ: '탐험을 다 마쳤나요?', idleL: '카드를 리더기에 대면 <b>탐험 도장</b>을 확인하고 <b>증서</b>를 드려요!', sample: '샘플 카드로 해 보기',
+      reading: '탐험 도장 확인 중…', unregQ: '등록되지 않은 카드예요', unregL: '입구 매표소에서 로켓을 먼저 만들어요.', back: '처음으로',
+      fullQ: '<em>{name}</em>, 5곳 모두 탐험 완료!', partQ: '<em>{name}</em>, {n}곳 남았어요!', partL: '남은 전시를 다녀오면 상상별 탐험 증서를 받을 수 있어요.',
+      getCert: '증서 받기!', goMore: '남은 전시 탐험하기', getPart: '오늘은 참가 증서 받기', done: '탐험 완료', notYet: '아직이에요', quizOk: '퀴즈 정답',
+      titleFull: '상상별 탐험 증서', titlePart: '탐험 참가 증서',
+      rank5: '상상별 마스터 탐험가', rank3: '반짝반짝 탐험가', rank0: '용감한 탐험가', rankP: '씩씩한 꼬마 탐험가',
+      bodyFull: '위 탐험가는 서울상상나라 상설전 5곳을 모두 탐험하고 상상별에 깃발을 꽂았기에 이 증서를 드립니다.',
+      bodyPart: '위 탐험가는 오늘 서울상상나라 상설전 {n}곳을 씩씩하게 탐험했기에 이 증서를 드립니다. 다음엔 상상별까지 함께 가요!',
+      quizLine: '퀴즈 정답 {c} / {v}', hq: 'SangSang Launchpad 탐험 본부',
+      printing: '프린터로 보내는 중…', printed: '증서가 나왔어요! (시뮬레이션)', qrDone: '보호자 폰으로 보낼 QR을 띄웠어요.', thanksQ: '카드는 반납함에 쏙!', thanksL: '또 만나요, <b>{name}</b>! 다음엔 새로운 전시가 기다려요.' },
+    en: { sub: 'Certificates · Exit Counter', todayA: 'Issued today', todayB: '', bay: 'LANDING BAY · SANGSANG STAR', print: 'Print certificate', qr: 'Send to parent\'s phone', ret: 'Return card & finish',
+      qrT: 'Scan with your phone', qrNote: 'Sample QR. In the real service it opens the child\'s exploration recap page.', close: 'Close',
+      eyebrow: 'EXIT COUNTER', idleQ: 'Finished exploring?', idleL: 'Tap your card to check your <b>exhibit stamps</b> and get your <b>certificate</b>!', sample: 'Try with a sample card',
+      reading: 'Checking your stamps…', unregQ: 'This card isn\'t registered', unregL: 'Please make your rocket at the ticket desk first.', back: 'Start over',
+      fullQ: '<em>{name}</em> explored all 5!', partQ: '<em>{name}</em>, {n} to go!', partL: 'Visit the rest to earn the Sangsang Star certificate.',
+      getCert: 'Get my certificate!', goMore: 'Keep exploring', getPart: 'Get a participation certificate', done: 'Explored', notYet: 'Not yet', quizOk: 'Quiz correct',
+      titleFull: 'Certificate of Space Exploration', titlePart: 'Explorer Participation Certificate',
+      rank5: 'Star Master Explorer', rank3: 'Sparkling Explorer', rank0: 'Brave Explorer', rankP: 'Little Explorer',
+      bodyFull: 'This certifies that the explorer above visited all 5 exhibits at Seoul Children\'s Museum and planted a flag on the Sangsang Star.',
+      bodyPart: 'This certifies that the explorer above bravely explored {n} exhibits at Seoul Children\'s Museum today. Next time, let\'s reach the star together!',
+      quizLine: 'Quiz {c} / {v} correct', hq: 'SangSang Launchpad Mission Control',
+      printing: 'Sending to the printer…', printed: 'Your certificate is ready! (simulation)', qrDone: 'QR for the parent\'s phone is on screen.', thanksQ: 'Drop your card in the return box!', thanksL: 'See you again, <b>{name}</b>! New exhibits are waiting.' }
+  };
+  const t = (k, v = {}) => { let s = (I18N[LANG] || I18N.ko)[k]; if (s === undefined) s = I18N.ko[k]; for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
+  const EMBED = window.parent !== window;
+  const post = msg => { if (EMBED) try { window.parent.postMessage({ ssl: msg }, '*'); } catch (e) {} };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  const SAMPLE = { uid: 'SAMPLE', profile: { id: 'P-SAMPLE', name: '용감한 혜성', rocket: { shape: 'classic', color: 'sky' }, correct: 4,
+    visits: [['통-하다', 'Tong-Hada', 1, 1], ['뿜뿜! 펀 에너지', 'Pump Pump! Fun Energy', 1, 1], ['쏴아 물놀이', 'Splash Water Play', 1, 0], ['우리, 캠핑 가요!', "Let's Go Camping!", 1, 1], ['매일의 다정함', 'Everyday Kindness', 1, 1]]
+      .map(r => ({ name: { ko: r[0], en: r[1] }, visited: !!r[2], correct: !!r[3] })) } };
+
+  let view = 'idle', cur = null, certCount = 0, kind = null, idleT = null;
+  const V = $('#view');
+  function setReady(on) { post({ type: 'exit_ready', on }); }
+  function bayRocket(p) { $('#bayRocket').innerHTML = RK.svg(p ? p.rocket.shape : 'classic', p ? p.rocket.color : 'sunny', { deco: p ? Math.min(5, p.correct) : 3 }); }
+  function nameOf(p) { return p.name; }
+  function exName(x) { return x.name[LANG] || x.name.ko; }
+  function visitedN(p) { return p.visits.filter(x => x.visited).length; }
+
+  function render() {
+    clearTimeout(idleT);
+    if (view === 'idle') {
+      bayRocket(null);
+      V.innerHTML = `<div><div class="eyebrow">${t('eyebrow')}</div><h1 class="q">${t('idleQ')}</h1><p class="lead">${t('idleL')}</p></div>
+        <div class="cw-art" aria-hidden="true"><div class="cw-wave"></div><div class="cw-reader">RFID READER</div><div class="cw-card">CARD</div></div>
+        ${EMBED ? '' : `<div class="nav" style="justify-content:center"><button class="ghost" id="bSample" type="button">${t('sample')}</button></div>`}`;
+      const s = $('#bSample'); if (s) s.onclick = () => onTap(SAMPLE);
+    } else if (view === 'read') {
+      V.innerHTML = `<div class="center"><div class="spin"></div><p class="big-msg">${t('reading')}</p></div>`;
+    } else if (view === 'unreg') {
+      V.innerHTML = `<div><div class="eyebrow">${t('eyebrow')}</div><h1 class="q warn">${t('unregQ')}</h1><p class="lead">${t('unregL')}</p></div><div class="nav"><span></span><button class="cta" id="bBack" type="button">${t('back')}</button></div>`;
+      $('#bBack').onclick = goIdle; idleT = setTimeout(goIdle, 6000);
+    } else if (view === 'check') {
+      const p = cur.profile, n = visitedN(p), full = n >= 5;
+      bayRocket(p);
+      V.innerHTML = `<div><div class="eyebrow">${t('eyebrow')}</div><h1 class="q">${full ? t('fullQ', { name: esc(nameOf(p)) }) : t('partQ', { name: esc(nameOf(p)), n: 5 - n })}</h1>${full ? '' : `<p class="lead">${t('partL')}</p>`}</div>
+        <div class="stamps">${p.visits.map((x, i) => `<div class="st${x.visited ? ' v' : ''}"><span class="ic">${x.visited ? '✓' : i + 1}</span><b>${esc(exName(x))}</b><small>${x.visited ? (x.correct ? t('quizOk') + ' ★' : t('done')) : t('notYet')}</small></div>`).join('')}</div>
+        <div class="nav">${full ? `<span></span><button class="cta" id="bCert" type="button">${t('getCert')}</button>`
+          : `<button class="ghost" id="bPart" type="button">${t('getPart')}</button><button class="cta" id="bMore" type="button">${t('goMore')}</button>`}</div>`;
+      if (full) $('#bCert').onclick = () => openCert('full');
+      else { $('#bPart').onclick = () => openCert('part'); $('#bMore').onclick = goIdle; }
+      idleT = setTimeout(goIdle, 60000);
+    } else if (view === 'thanks') {
+      V.innerHTML = `<div><div class="eyebrow">${t('eyebrow')}</div><h1 class="q">${t('thanksQ')}</h1><p class="lead">${t('thanksL', { name: esc(nameOf(cur.profile)) })}</p></div>
+        <div class="cw-art" aria-hidden="true"><div class="cw-reader">RETURN BOX</div><div class="cw-card">CARD</div></div>`;
+      idleT = setTimeout(goIdle, 5000);
+    }
+  }
+  function goIdle() { view = 'idle'; cur = null; kind = null; $('#certOv').hidden = true; $('#qrModal').hidden = true; render(); setReady(true); }
+
+  async function onTap(d) {
+    if (view !== 'idle') return;
+    setReady(false);
+    cur = d; view = 'read'; render();
+    await sleep(900);
+    if (!d.profile) { view = 'unreg'; render(); return; }
+    view = 'check'; render();
+    if (d.auto) { await sleep(1800); if (view === 'check') openCert(visitedN(d.profile) >= 5 ? 'full' : 'part'); }
+  }
+
+  function rankOf(p, k) { if (k === 'part') return t('rankP'); return p.correct >= 5 ? t('rank5') : p.correct >= 3 ? t('rank3') : t('rank0'); }
+  function sealSVG() {
+    return `<svg class="seal" viewBox="0 0 100 100"><defs><path id="sc" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs>
+      <circle cx="50" cy="50" r="46" fill="#c0392b" opacity=".9"/><circle cx="50" cy="50" r="40" fill="none" stroke="#fff3cf" stroke-width="1.5"/>
+      <text font-family="Noto Sans KR" font-weight="900" font-size="9.5" letter-spacing="2" fill="#fff3cf"><textPath href="#sc">SANGSANG · LAUNCHPAD · STAR ·</textPath></text>
+      <path d="M50 30 l6 13 14 1.5 -10.5 9.5 3 14 -12.5 -7 -12.5 7 3 -14 -10.5 -9.5 14 -1.5z" fill="#ffe08a"/></svg>`;
+  }
+  function renderCert() {
+    const p = cur.profile, n = visitedN(p), k = kind;
+    const date = new Date().toLocaleDateString(LANG === 'en' ? 'en-US' : 'ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
+    $('#cert').innerHTML = `<div class="c-in">
+        <div class="c-top">SANGSANG LAUNCHPAD</div>
+        <h2 class="c-title">${k === 'full' ? t('titleFull') : t('titlePart')}</h2>
+        <div class="c-rank">${rankOf(p, k)}</div>
+        <div class="c-name">${esc(nameOf(p))}</div>
+        <p class="c-body">${k === 'full' ? t('bodyFull') : t('bodyPart', { n })}</p>
+        <div class="c-stamps">${p.visits.map(x => `<div class="cs${x.visited ? ' v' : ''}${x.correct ? ' c' : ''}"><i>${x.visited ? '✓' : ''}</i><span>${esc(exName(x))}</span></div>`).join('')}</div>
+        <div class="c-foot"><span>${date}<br>${t('quizLine', { c: p.correct, v: n })}</span>${sealSVG()}<span>${t('hq')}</span></div>
+      </div><div class="c-rocket">${RK.svg(p.rocket.shape, p.rocket.color, { deco: Math.min(5, p.correct) })}</div>`;
+  }
+  function openCert(k) {
+    kind = k; renderCert(); $('#sideMsg').textContent = ''; $('#certOv').hidden = false;
+    certCount++; $('#certCount').textContent = certCount;
+    post({ type: 'cert_issued', uid: cur.uid, profile: cur.profile.id, kind: k, rank: rankOf(cur.profile, k) });
+    clearTimeout(idleT); idleT = setTimeout(returnCard, 90000);
+    if (cur.auto) (async () => { await sleep(2200); await doPrint(); await sleep(2600); returnCard(); })();
+  }
+  async function doPrint() {
+    const c = $('#cert'); if (c.classList.contains('printing')) return;
+    $('#sideMsg').textContent = t('printing'); post({ type: 'cert_print', profile: cur.profile.id });
+    c.classList.add('printing'); await sleep(1200); c.classList.remove('printing'); await sleep(500);
+    $('#sideMsg').textContent = t('printed');
+  }
+  function showQr() {
+    let h = 0; for (const ch of cur.profile.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const N = 25, cell = [], rnd = () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296;
+    const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#111"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#111"/>`;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const inF = (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
+      if (!inF && rnd() < .5) cell.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="#111"/>`);
+    }
+    $('#qrBox').innerHTML = `<svg viewBox="-2 -2 ${N + 4} ${N + 4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${N + 4}" height="${N + 4}" fill="#fff"/>${cell.join('')}${finder(0, 0)}${finder(N - 7, 0)}${finder(0, N - 7)}</svg>`;
+    $('#qrModal').hidden = false; $('#sideMsg').textContent = t('qrDone');
+    post({ type: 'cert_qr', profile: cur.profile.id });
+  }
+  function returnCard() {
+    if (!cur) return;
+    $('#certOv').hidden = true; $('#qrModal').hidden = true;
+    post({ type: 'card_return', uid: cur.uid, profile: cur.profile ? cur.profile.id : null });
+    view = 'thanks'; render();
+  }
+  $('#bPrint').onclick = doPrint; $('#bQr').onclick = showQr; $('#bReturn').onclick = returnCard; $('#qrClose').onclick = () => { $('#qrModal').hidden = true; };
+
+  function applyLang() {
+    document.documentElement.lang = LANG;
+    document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
+    render();
+    if (!$('#certOv').hidden && cur) renderCert();
+  }
+  window.addEventListener('message', e => {
+    const d = e.data && e.data.ssl; if (!d) return;
+    if (d.type === 'lang' && (d.lang === 'ko' || d.lang === 'en')) { LANG = d.lang; applyLang(); }
+    if (d.type === 'card_tap' && d.reader === 'exit') onTap(d);
+    if (d.type === 'ping') setReady(view === 'idle');
+  });
+  $('#mark').innerHTML = RK.svg('classic', 'sunny', { deco: 5 });
+  applyLang(); setReady(true);
+}
+</script>
+</body>
+</html>

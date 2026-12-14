@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad 관리</title>
+<style>
+:root{--bg:#0b0f1f;--card:#141a30;--ink:#eef0f7;--mute:#9aa3c2;--ok:#5fd39a;--bad:#ff7b6b;--gold:#e3c07a;--line:#2a3150}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,'Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 16px}h2{font-size:16px;margin:0 0 10px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--bad);display:inline-block;flex:none}.dot.on{background:var(--ok)}
+.k{color:var(--mute)}.big{font-size:26px;font-weight:700}
+button,select,input{font:inherit;color:inherit;background:#1d2442;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px}
+button{cursor:pointer}button:hover{border-color:var(--gold)}button.on{background:var(--gold);color:#1a1406}
+input{width:150px}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td.t{white-space:nowrap;color:var(--mute)}code{font-size:12px;color:#c8cfe8;overflow-wrap:anywhere}
+a{color:#8fb7ff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+#msg{color:var(--gold);min-height:22px}
+</style>
+</head>
+<body>
+<main>
+<h1>SangSang Launchpad 관리</h1>
+<div class="grid">
+  <section class="card">
+    <h2>오늘</h2>
+    <div class="stats" id="stats"></div>
+  </section>
+  <section class="card">
+    <h2>언어 · 연결</h2>
+    <div class="row"><span class="k">화면 언어</span><button data-lang="ko">한국어</button><button data-lang="en">English</button></div>
+    <div id="conn"></div>
+  </section>
+  <section class="card">
+    <h2>입구 · 퇴장</h2>
+    <div id="gate"></div>
+  </section>
+  <section class="card">
+    <h2>테스트: 입구·퇴장 리더에 카드 대기</h2>
+    <div class="row"><input id="uid" value="04A1B2C3" aria-label="UID"><select id="gateSel" aria-label="리더"><option value="0">겸용 리더</option><option value="1">입구 리더</option><option value="2">퇴장 리더</option></select><button id="bTag">태그</button></div>
+    <div class="row"><button id="bRand">새 카드 번호</button></div>
+    <p class="k" style="margin:4px 0 0">하드웨어 없이도 등록 → 퇴장 흐름을 시험할 수 있어요.</p>
+  </section>
+  <section class="card">
+    <h2>테스트: 스테이션 (ESP32 흉내)</h2>
+    <div class="row"><select id="stSel" aria-label="스테이션"></select><button id="bSt">카드 태그</button></div>
+    <div class="row"><button data-r="F">첫 시도 정답</button><button data-r="S">두 번째 정답</button><button data-r="X">두 번 다 오답</button></div>
+    <p class="k" style="margin:4px 0 0">위 UID 카드로 스테이션 태그 → 답 전송을 흉내 내요.</p>
+  </section>
+  <section class="card">
+    <h2>데이터</h2>
+    <p><a href="/api/admin/export.csv">퀴즈 답 CSV 내려받기</a> (ACDT 분석용, 첫 시도 오답 포함)</p>
+    <p><a href="/">화면 주소 목록</a></p>
+  </section>
+</div>
+<p id="msg" role="status"></p>
+<section class="card"><h2>최근 이벤트</h2><table><tbody id="evs"></tbody></table></section>
+</main>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ago = t => !t ? '—' : (s => s < 60 ? s + '초 전' : Math.floor(s / 60) + '분 전')(Math.round(Date.now() / 1000 - t));
+  const say = m => { $('#msg').textContent = m; };
+  let ST = null;
+  function render(s) {
+    ST = s;
+    $('#stats').innerHTML = [['등록', s.today.profiles], ['사용 중 카드', s.today.active_cards], ['퀴즈 답', s.today.answers], ['증서', s.today.certificates]]
+      .map(([k, v]) => `<div><div class="big">${v}</div><div class="k">${k}</div></div>`).join('');
+    document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === s.lang));
+    const scr = s.screens;
+    $('#conn').innerHTML = [['입구 화면', scr.register], ['빅스크린', scr.board], ['퇴장 화면', scr.exit]]
+      .map(([k, n]) => `<div class="row"><span class="dot ${n ? 'on' : ''}"></span>${k} <span class="k">${n}대</span></div>`).join('') +
+      s.stations.map(x => { const on = x.last && Date.now() / 1000 - x.last < 40; return `<div class="row"><span class="dot ${on ? 'on' : ''}"></span>${esc(x.id)} <span class="k">${ago(x.last)} ${x.ip ? '· ' + esc(x.ip) : ''} ${x.queue ? '· 미전송 ' + x.queue + '건' : ''} ${x.rfid ? '· RC522 ' + esc(x.rfid) : ''}</span></div>`; }).join('');
+    $('#gate').innerHTML = `<div class="row"><span class="k">모드</span>${s.mode === 'shared' ? '리더 1대 겸용' : '입구·퇴장 분리'}</div>` +
+      (s.gates.length ? s.gates.map(g => `<div class="row"><span class="dot ${g.ok ? 'on' : ''}"></span>${esc(g.port)} <span class="k">GATE ${g.gate ?? '?'} ${esc(g.fw || '')} ${g.rfid ? '· RC522 ' + esc(g.rfid) : ''}</span></div>`).join('') : '<div class="row"><span class="dot"></span><span class="k">연결된 리더 없음</span></div>') +
+      `<div class="row"><span class="k">입구</span>${s.entrance.waiting ? '카드 기다리는 중 · ' + esc(s.entrance.name) : '대기'}</div>` +
+      `<div class="row"><span class="k">퇴장</span>${s.exit_ready ? '카드 받을 수 있음' : '증서 진행 중'}</div>`;
+    $('#evs').innerHTML = s.events.map(e => `<tr><td class="t">${new Date(e.at * 1000).toLocaleTimeString()}</td><td>${esc(e.source)}</td><td>${esc(e.type)}</td><td><code>${esc(e.payload)}</code></td></tr>`).join('');
+    if (!$('#stSel').options.length) $('#stSel').innerHTML = s.stations.map(x => `<option>${esc(x.id)}</option>`).join('');
+  }
+  function connect() {
+    const ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws/admin');
+    ws.onmessage = e => { try { const m = JSON.parse(e.data); if (m.type === 'status') render(m.status); } catch (_) {} };
+    ws.onclose = () => setTimeout(connect, 2000);
+  }
+  const post = (u, b) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.json());
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => post('/api/admin/lang', { lang: b.dataset.lang })));
+  $('#bTag').addEventListener('click', async () => { const r = await post('/api/dev/tag', { uid: $('#uid').value, gate: +$('#gateSel').value }); say('리더 태그 → ' + r.route); });
+  $('#bRand').addEventListener('click', () => { $('#uid').value = Array.from({ length: 4 }, () => Math.floor(Math.random() * 256).toString(16).padStart(2, '0')).join('').toUpperCase(); });
+  $('#bSt').addEventListener('click', async () => { const r = await post('/api/station/tag', { station: $('#stSel').value, uid: $('#uid').value }); say('스테이션 태그 → ' + r.status); });
+  document.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', async () => {
+    const st = $('#stSel').value;
+    const info = await fetch('/api/admin/quiz/' + st).then(r => r.json());
+    const a = info.ans, wrong = [0, 1, 2].filter(i => i !== a);
+    const r = b.dataset.r, c1 = r === 'F' ? a : wrong[0], c2 = r === 'F' ? -1 : r === 'S' ? a : wrong[1];
+    const res = await post('/api/station/answer', { station: st, uid: $('#uid').value, qid: info.qid, c1, c2, result: r, ms1: 4000, ms2: r === 'F' ? 0 : 3000, ts: 0 });
+    say('답 전송 → ' + JSON.stringify(res));
+  }));
+  fetch('/api/admin/status').then(r => r.json()).then(render);
+  connect();
+}
+</script>
+</body>
+</html>

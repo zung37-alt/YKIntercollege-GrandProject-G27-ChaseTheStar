@@ -1,0 +1,47 @@
+{
+  "_comment": "SangSang Launchpad 공용 설정. 서버와 Uno 퀴즈 데이터(tools/gen_station_data.py)가 모두 이 파일을 읽어요. 스테이션을 추가하면 Uno 데이터를 다시 생성해서 업로드해야 해요.",
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "public_url": "",
+    "default_lang": "ko",
+    "db_path": "data/launchpad.db"
+  },
+  "gate": {
+    "_comment": "mode: shared = 리더 1대로 입구·퇴장 겸용, split = 입구(GATE_ID 1)와 퇴장(GATE_ID 2) 리더를 따로 둠",
+    "mode": "shared",
+    "ports": [],
+    "baud": 115200,
+    "entrance_wait_s": 120
+  },
+  "stations": [
+    {
+      "id": "ST1",
+      "qid": 1,
+      "floor": "1F",
+      "theme": "사회",
+      "exhibit": { "ko": "통-하다", "en": "Tong-Hada" },
+      "q": { "ko": "말이 잘 안 통하는 친구랑 놀고 싶어요. 어떻게 할까?", "en": "Your friend speaks differently. How can you play together?" },
+      "opts": {
+        "ko": ["그림이나 몸짓으로 보여 줘요", "더 크게 소리쳐요", "그냥 혼자 놀아요"],
+        "en": ["Show with pictures or gestures", "Shout louder", "Just play alone"]
+      },
+      "ans": 0,
+      "explain": { "ko": "말이 달라도 그림과 몸짓으로 마음을 전할 수 있어요.", "en": "Pictures and gestures can share feelings without words." }
+    },
+    {
+      "id": "ST2",
+      "qid": 2,
+      "floor": "2F",
+      "theme": "인지",
+      "exhibit": { "ko": "뿜뿜! 펀 에너지", "en": "Fun Energy" },
+      "q": { "ko": "똥으로 버스를 달리게 할 수 있을까?", "en": "Can poop make a bus go?" },
+      "opts": {
+        "ko": ["아니, 절대 못 해요", "응, 똥도 에너지가 돼요", "버스가 똥을 먹어요"],
+        "en": ["No, never", "Yes! Poop can become energy", "The bus eats poop"]
+      },
+      "ans": 1,
+      "explain": { "ko": "똥에서 나오는 가스로 버스를 움직일 수 있어요.", "en": "Gas made from poop (biogas) can power a bus." }
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{"ts": "2026-11-10T10:05:05", "event": "join", "profile": "P-1110-0027", "card_hash": "8672f4b829", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:05:28", "event": "join", "profile": "P-1110-0019", "card_hash": "d881b1e338", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:05:52", "event": "join", "profile": "P-1110-0036", "card_hash": "0b1cd2a814", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:07:29", "event": "join", "profile": "P-1110-0021", "card_hash": "77b241e0af", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:07:29", "event": "join", "profile": "P-1110-0035", "card_hash": "5357167f2c", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:07:57", "event": "join", "profile": "P-1110-0031", "card_hash": "37c4d25dc9", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:08:26", "event": "join", "profile": "P-1110-0018", "card_hash": "874781918c", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:09:14", "event": "join", "profile": "P-1110-0024", "card_hash": "dbf3759360", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:10:12", "event": "join", "profile": "P-1110-0030", "card_hash": "cbb75233fd", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:10:29", "event": "join", "profile": "P-1110-0032", "card_hash": "4a7fb383d0", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:10:35", "event": "join", "profile": "P-1110-0016", "card_hash": "ff309ffce3", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:10:45", "event": "tag", "station": "ST5", "card_hash": "8672f4b829"}
+{"ts": "2026-11-10T10:11:03", "event": "answer", "station": "ST5", "card_hash": "8672f4b829", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 15233, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:11:24", "event": "join", "profile": "P-1110-0020", "card_hash": "c5dc9a5bc6", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:12:07", "event": "join", "profile": "P-1110-0022", "card_hash": "65e8bc525d", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:12:32", "event": "join", "profile": "P-1110-0025", "card_hash": "92dd8acf5a", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:12:45", "event": "join", "profile": "P-1110-0028", "card_hash": "a5ac57803b", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:12:50", "event": "join", "profile": "P-1110-0033", "card_hash": "fc4f134b01", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:13:02", "event": "join", "profile": "P-1110-0034", "card_hash": "2af9976d5c", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:13:16", "event": "join", "profile": "P-1110-0017", "card_hash": "6fa75fa344", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:13:18", "event": "join", "profile": "P-1110-0026", "card_hash": "e6ba051802", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:13:19", "event": "join", "profile": "P-1110-0029", "card_hash": "67dbc75b07", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:13:23", "event": "join", "profile": "P-1110-0023", "card_hash": "0c31b592fa", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:13:30", "event": "join", "profile": "P-1110-0013", "card_hash": "1cef3a86dd", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:13:38", "event": "join", "profile": "P-1110-0037", "card_hash": "242c2c1afe", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:13:57", "event": "tag", "station": "ST5", "card_hash": "d881b1e338"}
+{"ts": "2026-11-10T10:14:07", "event": "answer", "station": "ST5", "card_hash": "d881b1e338", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 7269, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:14:12", "event": "answer", "station": "ST5", "card_hash": "d881b1e338", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 3078, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:14:14", "event": "tag", "station": "ST5", "card_hash": "0b1cd2a814"}
+{"ts": "2026-11-10T10:14:29", "event": "answer", "station": "ST5", "card_hash": "0b1cd2a814", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 12841, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:14:48", "event": "tag", "station": "ST5", "card_hash": "cbb75233fd"}
+{"ts": "2026-11-10T10:15:07", "event": "answer", "station": "ST5", "card_hash": "cbb75233fd", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 15469, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:15:20", "event": "join", "profile": "P-1110-0015", "card_hash": "d93782df4b", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:15:44", "event": "join", "profile": "P-1110-0038", "card_hash": "3f66aeb2b6", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:15:49", "event": "tag", "station": "ST1", "card_hash": "77b241e0af"}
+{"ts": "2026-11-10T10:15:54", "event": "tag", "station": "ST1", "card_hash": "4a7fb383d0"}
+{"ts": "2026-11-10T10:15:59", "event": "answer", "station": "ST1", "card_hash": "77b241e0af", "attempt": 1, "choice": 2, "correct": 0, "rt_ms": 6237, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:16:04", "event": "answer", "station": "ST1", "card_hash": "77b241e0af", "attempt": 2, "choice": 3, "correct": 0, "rt_ms": 4091, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:16:05", "event": "answer", "station": "ST1", "card_hash": "4a7fb383d0", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 8469, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:16:36", "event": "join", "profile": "P-1110-0014", "card_hash": "b52bf2654c", "age_band": "6-7", "group_id": "G1"}
+{"ts": "2026-11-10T10:16:46", "event": "tag", "station": "ST5", "card_hash": "ff309ffce3"}
+{"ts": "2026-11-10T10:16:55", "event": "answer", "station": "ST5", "card_hash": "ff309ffce3", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 6300, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:16:55", "event": "tag", "station": "ST5", "card_hash": "fc4f134b01"}
+{"ts": "2026-11-10T10:17:06", "event": "answer", "station": "ST5", "card_hash": "fc4f134b01", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 8386, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:17:11", "event": "answer", "station": "ST5", "card_hash": "fc4f134b01", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 6212, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:18:02", "event": "tag", "station": "ST5", "card_hash": "a5ac57803b"}
+{"ts": "2026-11-10T10:18:07", "event": "tag", "station": "ST1", "card_hash": "dbf3759360"}
+{"ts": "2026-11-10T10:18:13", "event": "answer", "station": "ST1", "card_hash": "dbf3759360", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 3326, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:18:34", "event": "timeout", "station": "ST5", "card_hash": "a5ac57803b", "hint": 0}
+{"ts": "2026-11-10T10:18:42", "event": "tag", "station": "ST5", "card_hash": "67dbc75b07"}
+{"ts": "2026-11-10T10:18:44", "event": "tag", "station": "ST5", "card_hash": "2af9976d5c"}
+{"ts": "2026-11-10T10:18:50", "event": "answer", "station": "ST5", "card_hash": "2af9976d5c", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 2461, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:18:52", "event": "answer", "station": "ST5", "card_hash": "67dbc75b07", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 6856, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:18:56", "event": "tag", "station": "ST1", "card_hash": "65e8bc525d"}
+{"ts": "2026-11-10T10:18:57", "event": "answer", "station": "ST5", "card_hash": "67dbc75b07", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 4328, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:19:06", "event": "answer", "station": "ST1", "card_hash": "65e8bc525d", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 7791, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:19:17", "event": "tag", "station": "ST5", "card_hash": "37c4d25dc9"}
+{"ts": "2026-11-10T10:19:30", "event": "answer", "station": "ST5", "card_hash": "37c4d25dc9", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 9843, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:19:35", "event": "answer", "station": "ST5", "card_hash": "37c4d25dc9", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 8119, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:19:56", "event": "tag", "station": "ST1", "card_hash": "e6ba051802"}
+{"ts": "2026-11-10T10:20:07", "event": "tag", "station": "ST5", "card_hash": "3f66aeb2b6"}
+{"ts": "2026-11-10T10:20:12", "event": "answer", "station": "ST5", "card_hash": "3f66aeb2b6", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 2690, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:20:21", "event": "answer", "station": "ST1", "card_hash": "e6ba051802", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 21924, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:20:21", "event": "tag", "station": "ST1", "card_hash": "6fa75fa344"}
+{"ts": "2026-11-10T10:20:27", "event": "answer", "station": "ST1", "card_hash": "6fa75fa344", "attempt": 1, "choice": 2, "correct": 0, "rt_ms": 3523, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:20:32", "event": "answer", "station": "ST1", "card_hash": "6fa75fa344", "attempt": 2, "choice": 1, "correct": 1, "rt_ms": 10293, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:20:38", "event": "tag", "station": "ST5", "card_hash": "0c31b592fa"}
+{"ts": "2026-11-10T10:20:44", "event": "answer", "station": "ST5", "card_hash": "0c31b592fa", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 2857, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:21:12", "event": "tag", "station": "ST1", "card_hash": "ff309ffce3"}
+{"ts": "2026-11-10T10:21:21", "event": "answer", "station": "ST1", "card_hash": "ff309ffce3", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 6291, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:21:29", "event": "tag", "station": "ST1", "card_hash": "1cef3a86dd"}
+{"ts": "2026-11-10T10:21:47", "event": "answer", "station": "ST1", "card_hash": "1cef3a86dd", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 15339, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:22:02", "event": "tag", "station": "ST1", "card_hash": "d881b1e338"}
+{"ts": "2026-11-10T10:22:11", "event": "answer", "station": "ST1", "card_hash": "d881b1e338", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 6850, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:22:12", "event": "tag", "station": "ST1", "card_hash": "874781918c"}
+{"ts": "2026-11-10T10:22:16", "event": "answer", "station": "ST1", "card_hash": "d881b1e338", "attempt": 2, "choice": 2, "correct": 0, "rt_ms": 4262, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:22:19", "event": "answer", "station": "ST1", "card_hash": "874781918c", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 4798, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:23:02", "event": "tag", "station": "ST5", "card_hash": "c5dc9a5bc6"}
+{"ts": "2026-11-10T10:23:09", "event": "answer", "station": "ST5", "card_hash": "c5dc9a5bc6", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 3935, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:23:22", "event": "tag", "station": "ST1", "card_hash": "242c2c1afe"}
+{"ts": "2026-11-10T10:23:26", "event": "tag", "station": "ST1", "card_hash": "d93782df4b"}
+{"ts": "2026-11-10T10:23:32", "event": "answer", "station": "ST1", "card_hash": "242c2c1afe", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 6493, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:23:40", "event": "answer", "station": "ST1", "card_hash": "d93782df4b", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 11635, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:23:45", "event": "answer", "station": "ST1", "card_hash": "d93782df4b", "attempt": 2, "choice": 2, "correct": 0, "rt_ms": 1641, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:23:45", "event": "tag", "station": "ST5", "card_hash": "5357167f2c"}
+{"ts": "2026-11-10T10:23:54", "event": "answer", "station": "ST5", "card_hash": "5357167f2c", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 5739, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:24:03", "event": "tag", "station": "ST1", "card_hash": "92dd8acf5a"}
+{"ts": "2026-11-10T10:24:11", "event": "answer", "station": "ST1", "card_hash": "92dd8acf5a", "attempt": 1, "choice": 2, "correct": 0, "rt_ms": 4960, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:24:13", "event": "tag", "station": "ST1", "card_hash": "cbb75233fd"}
+{"ts": "2026-11-10T10:24:16", "event": "answer", "station": "ST1", "card_hash": "92dd8acf5a", "attempt": 2, "choice": 1, "correct": 1, "rt_ms": 2838, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:24:22", "event": "answer", "station": "ST1", "card_hash": "cbb75233fd", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 6284, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:26:09", "event": "tag", "station": "ST1", "card_hash": "b52bf2654c"}
+{"ts": "2026-11-10T10:26:13", "event": "tag", "station": "ST5", "card_hash": "dbf3759360"}
+{"ts": "2026-11-10T10:26:18", "event": "answer", "station": "ST1", "card_hash": "b52bf2654c", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 6347, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:26:30", "event": "answer", "station": "ST5", "card_hash": "dbf3759360", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 13854, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:27:10", "event": "tag", "station": "ST1", "card_hash": "37c4d25dc9"}
+{"ts": "2026-11-10T10:27:24", "event": "answer", "station": "ST1", "card_hash": "37c4d25dc9", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 11711, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:27:29", "event": "answer", "station": "ST1", "card_hash": "37c4d25dc9", "attempt": 2, "choice": 2, "correct": 0, "rt_ms": 3454, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:27:36", "event": "tag", "station": "ST1", "card_hash": "67dbc75b07"}
+{"ts": "2026-11-10T10:27:39", "event": "tag", "station": "ST1", "card_hash": "8672f4b829"}
+{"ts": "2026-11-10T10:27:45", "event": "answer", "station": "ST1", "card_hash": "67dbc75b07", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 5922, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:27:49", "event": "answer", "station": "ST1", "card_hash": "8672f4b829", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 7140, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:27:49", "event": "tag", "station": "ST5", "card_hash": "6fa75fa344"}
+{"ts": "2026-11-10T10:27:51", "event": "tag", "station": "ST2", "card_hash": "ff309ffce3"}
+{"ts": "2026-11-10T10:28:00", "event": "answer", "station": "ST2", "card_hash": "ff309ffce3", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 5079, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:28:03", "event": "answer", "station": "ST5", "card_hash": "6fa75fa344", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 10919, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:28:05", "event": "answer", "station": "ST2", "card_hash": "ff309ffce3", "attempt": 2, "choice": 1, "correct": 0, "rt_ms": 3910, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:28:08", "event": "answer", "station": "ST5", "card_hash": "6fa75fa344", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 2699, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:28:13", "event": "tag", "station": "ST1", "card_hash": "fc4f134b01"}
+{"ts": "2026-11-10T10:28:18", "event": "answer", "station": "ST1", "card_hash": "fc4f134b01", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 2389, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:28:23", "event": "answer", "station": "ST1", "card_hash": "fc4f134b01", "attempt": 2, "choice": 1, "correct": 1, "rt_ms": 10952, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:28:31", "event": "tag", "station": "ST1", "card_hash": "2af9976d5c"}
+{"ts": "2026-11-10T10:28:37", "event": "tag", "station": "ST1", "card_hash": "3f66aeb2b6"}
+{"ts": "2026-11-10T10:28:44", "event": "answer", "station": "ST1", "card_hash": "3f66aeb2b6", "attempt": 1, "choice": 2, "correct": 0, "rt_ms": 4168, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:28:47", "event": "answer", "station": "ST1", "card_hash": "2af9976d5c", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 13512, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:28:49", "event": "answer", "station": "ST1", "card_hash": "3f66aeb2b6", "attempt": 2, "choice": 1, "correct": 1, "rt_ms": 8427, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:28:59", "event": "tag", "station": "ST1", "card_hash": "0c31b592fa"}
+{"ts": "2026-11-10T10:29:06", "event": "tag", "station": "ST1", "card_hash": "c5dc9a5bc6"}
+{"ts": "2026-11-10T10:29:13", "event": "answer", "station": "ST1", "card_hash": "0c31b592fa", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 10344, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:29:15", "event": "tag", "station": "ST1", "card_hash": "0b1cd2a814"}
+{"ts": "2026-11-10T10:29:18", "event": "answer", "station": "ST1", "card_hash": "0c31b592fa", "attempt": 2, "choice": 1, "correct": 1, "rt_ms": 7926, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:29:23", "event": "answer", "station": "ST1", "card_hash": "c5dc9a5bc6", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 13771, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:29:28", "event": "answer", "station": "ST1", "card_hash": "0b1cd2a814", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 10119, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:29:33", "event": "answer", "station": "ST1", "card_hash": "0b1cd2a814", "attempt": 2, "choice": 2, "correct": 0, "rt_ms": 3294, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:29:33", "event": "tag", "station": "ST5", "card_hash": "4a7fb383d0"}
+{"ts": "2026-11-10T10:29:37", "event": "tag", "station": "ST5", "card_hash": "d93782df4b"}
+{"ts": "2026-11-10T10:29:42", "event": "tag", "station": "ST5", "card_hash": "77b241e0af"}
+{"ts": "2026-11-10T10:29:45", "event": "answer", "station": "ST5", "card_hash": "d93782df4b", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 5077, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:29:46", "event": "answer", "station": "ST5", "card_hash": "4a7fb383d0", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 10089, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:29:47", "event": "join", "profile": "P-1110-0000", "card_hash": "d7332a28d6", "age_band": "8-9", "group_id": ""}
+{"ts": "2026-11-10T10:29:54", "event": "answer", "station": "ST5", "card_hash": "77b241e0af", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 8109, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:29:59", "event": "answer", "station": "ST5", "card_hash": "77b241e0af", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 4225, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:30:28", "event": "tag", "station": "ST2", "card_hash": "d881b1e338"}
+{"ts": "2026-11-10T10:30:33", "event": "tag", "station": "ST5", "card_hash": "e6ba051802"}
+{"ts": "2026-11-10T10:30:38", "event": "answer", "station": "ST2", "card_hash": "d881b1e338", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 6989, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:30:44", "event": "answer", "station": "ST5", "card_hash": "e6ba051802", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 8108, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:31:59", "event": "tag", "station": "ST5", "card_hash": "92dd8acf5a"}
+{"ts": "2026-11-10T10:32:07", "event": "answer", "station": "ST5", "card_hash": "92dd8acf5a", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 5250, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:32:40", "event": "tag", "station": "ST5", "card_hash": "874781918c"}
+{"ts": "2026-11-10T10:32:46", "event": "answer", "station": "ST5", "card_hash": "874781918c", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 2874, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:32:51", "event": "answer", "station": "ST5", "card_hash": "874781918c", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 2886, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:32:54", "event": "tag", "station": "ST1", "card_hash": "a5ac57803b"}
+{"ts": "2026-11-10T10:33:04", "event": "answer", "station": "ST1", "card_hash": "a5ac57803b", "attempt": 1, "choice": 2, "correct": 0, "rt_ms": 6805, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:33:09", "event": "answer", "station": "ST1", "card_hash": "a5ac57803b", "attempt": 2, "choice": 3, "correct": 0, "rt_ms": 6069, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:33:19", "event": "tag", "station": "ST2", "card_hash": "cbb75233fd"}
+{"ts": "2026-11-10T10:33:36", "event": "answer", "station": "ST2", "card_hash": "cbb75233fd", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 13759, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:34:55", "event": "tag", "station": "ST5", "card_hash": "242c2c1afe"}
+{"ts": "2026-11-10T10:35:07", "event": "answer", "station": "ST5", "card_hash": "242c2c1afe", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 9023, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:35:12", "event": "answer", "station": "ST5", "card_hash": "242c2c1afe", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 7031, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:35:32", "event": "tag", "station": "ST5", "card_hash": "1cef3a86dd"}
+{"ts": "2026-11-10T10:35:50", "event": "tag", "station": "ST2", "card_hash": "6fa75fa344"}
+{"ts": "2026-11-10T10:35:50", "event": "tag", "station": "ST2", "card_hash": "67dbc75b07"}
+{"ts": "2026-11-10T10:35:52", "event": "answer", "station": "ST5", "card_hash": "1cef3a86dd", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 16624, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:35:56", "event": "answer", "station": "ST2", "card_hash": "6fa75fa344", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 3020, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:35:57", "event": "answer", "station": "ST2", "card_hash": "67dbc75b07", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 3405, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:36:01", "event": "answer", "station": "ST2", "card_hash": "6fa75fa344", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 2315, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:36:02", "event": "answer", "station": "ST2", "card_hash": "67dbc75b07", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 3489, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:36:06", "event": "tag", "station": "ST2", "card_hash": "77b241e0af"}
+{"ts": "2026-11-10T10:36:20", "event": "tag", "station": "ST2", "card_hash": "c5dc9a5bc6"}
+{"ts": "2026-11-10T10:36:20", "event": "tag", "station": "ST4", "card_hash": "ff309ffce3"}
+{"ts": "2026-11-10T10:36:22", "event": "answer", "station": "ST2", "card_hash": "77b241e0af", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 12753, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:36:27", "event": "answer", "station": "ST2", "card_hash": "77b241e0af", "attempt": 2, "choice": 3, "correct": 0, "rt_ms": 3496, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:36:27", "event": "answer", "station": "ST4", "card_hash": "ff309ffce3", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 4403, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:36:31", "event": "answer", "station": "ST2", "card_hash": "c5dc9a5bc6", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 8041, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:36:32", "event": "answer", "station": "ST4", "card_hash": "ff309ffce3", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 3422, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:36:36", "event": "answer", "station": "ST2", "card_hash": "c5dc9a5bc6", "attempt": 2, "choice": 3, "correct": 0, "rt_ms": 1912, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:36:36", "event": "tag", "station": "ST3", "card_hash": "d881b1e338"}
+{"ts": "2026-11-10T10:36:47", "event": "answer", "station": "ST3", "card_hash": "d881b1e338", "attempt": 1, "choice": 3, "correct": 1, "rt_ms": 8083, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:36:58", "event": "tag", "station": "ST2", "card_hash": "dbf3759360"}
+{"ts": "2026-11-10T10:37:08", "event": "answer", "station": "ST2", "card_hash": "dbf3759360", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 6412, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:37:13", "event": "answer", "station": "ST2", "card_hash": "dbf3759360", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 3784, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:37:31", "event": "tag", "station": "ST5", "card_hash": "b52bf2654c"}
+{"ts": "2026-11-10T10:37:40", "event": "answer", "station": "ST5", "card_hash": "b52bf2654c", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 5940, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:37:55", "event": "tag", "station": "ST2", "card_hash": "8672f4b829"}
+{"ts": "2026-11-10T10:38:02", "event": "answer", "station": "ST2", "card_hash": "8672f4b829", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 3836, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:38:21", "event": "tag", "station": "ST5", "card_hash": "65e8bc525d"}
+{"ts": "2026-11-10T10:38:37", "event": "answer", "station": "ST5", "card_hash": "65e8bc525d", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 12987, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:38:42", "event": "answer", "station": "ST5", "card_hash": "65e8bc525d", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 8419, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:39:13", "event": "tag", "station": "ST2", "card_hash": "874781918c"}
+{"ts": "2026-11-10T10:39:26", "event": "answer", "station": "ST2", "card_hash": "874781918c", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 9540, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:39:31", "event": "answer", "station": "ST2", "card_hash": "874781918c", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 7809, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:39:47", "event": "tag", "station": "ST2", "card_hash": "e6ba051802"}
+{"ts": "2026-11-10T10:39:56", "event": "answer", "station": "ST2", "card_hash": "e6ba051802", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 5642, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:39:58", "event": "tag", "station": "ST2", "card_hash": "0c31b592fa"}
+{"ts": "2026-11-10T10:40:01", "event": "answer", "station": "ST2", "card_hash": "e6ba051802", "attempt": 2, "choice": 3, "correct": 0, "rt_ms": 3510, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:40:03", "event": "tag", "station": "ST2", "card_hash": "0b1cd2a814"}
+{"ts": "2026-11-10T10:40:05", "event": "answer", "station": "ST2", "card_hash": "0c31b592fa", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 3377, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:40:10", "event": "answer", "station": "ST2", "card_hash": "0c31b592fa", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 3564, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:40:10", "event": "answer", "station": "ST2", "card_hash": "0b1cd2a814", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 4261, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:40:12", "event": "tag", "station": "ST1", "card_hash": "5357167f2c"}
+{"ts": "2026-11-10T10:40:13", "event": "tag", "station": "ST2", "card_hash": "fc4f134b01"}
+{"ts": "2026-11-10T10:40:37", "event": "tag", "station": "ST2", "card_hash": "2af9976d5c"}
+{"ts": "2026-11-10T10:40:39", "event": "answer", "station": "ST2", "card_hash": "fc4f134b01", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 23122, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:40:43", "event": "tag", "station": "ST2", "card_hash": "92dd8acf5a"}
+{"ts": "2026-11-10T10:40:44", "event": "timeout", "station": "ST1", "card_hash": "5357167f2c", "hint": 0}
+{"ts": "2026-11-10T10:40:44", "event": "tag", "station": "ST2", "card_hash": "4a7fb383d0"}
+{"ts": "2026-11-10T10:40:45", "event": "answer", "station": "ST2", "card_hash": "2af9976d5c", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 4232, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:40:50", "event": "answer", "station": "ST2", "card_hash": "2af9976d5c", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 4515, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:40:55", "event": "answer", "station": "ST2", "card_hash": "4a7fb383d0", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 7061, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:40:57", "event": "answer", "station": "ST2", "card_hash": "92dd8acf5a", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 10846, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:41:00", "event": "answer", "station": "ST2", "card_hash": "4a7fb383d0", "attempt": 2, "choice": 3, "correct": 0, "rt_ms": 2025, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:41:02", "event": "answer", "station": "ST2", "card_hash": "92dd8acf5a", "attempt": 2, "choice": 1, "correct": 0, "rt_ms": 5917, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:41:16", "event": "tag", "station": "ST2", "card_hash": "3f66aeb2b6"}
+{"ts": "2026-11-10T10:41:31", "event": "answer", "station": "ST2", "card_hash": "3f66aeb2b6", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 11356, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:41:44", "event": "tag", "station": "ST2", "card_hash": "1cef3a86dd"}
+{"ts": "2026-11-10T10:41:53", "event": "answer", "station": "ST2", "card_hash": "1cef3a86dd", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 5593, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:41:58", "event": "answer", "station": "ST2", "card_hash": "1cef3a86dd", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 1875, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:42:05", "event": "tag", "station": "ST2", "card_hash": "a5ac57803b"}
+{"ts": "2026-11-10T10:42:06", "event": "tag", "station": "ST2", "card_hash": "37c4d25dc9"}
+{"ts": "2026-11-10T10:42:14", "event": "answer", "station": "ST2", "card_hash": "37c4d25dc9", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 5599, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:42:19", "event": "answer", "station": "ST2", "card_hash": "37c4d25dc9", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 6084, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:42:24", "event": "answer", "station": "ST2", "card_hash": "a5ac57803b", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 16027, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:42:29", "event": "answer", "station": "ST2", "card_hash": "a5ac57803b", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 6790, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:43:21", "event": "tag", "station": "ST2", "card_hash": "d7332a28d6"}
+{"ts": "2026-11-10T10:43:38", "event": "answer", "station": "ST2", "card_hash": "d7332a28d6", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 14048, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:44:12", "event": "tag", "station": "ST4", "card_hash": "c5dc9a5bc6"}
+{"ts": "2026-11-10T10:44:12", "event": "tag", "station": "ST4", "card_hash": "8672f4b829"}
+{"ts": "2026-11-10T10:44:25", "event": "answer", "station": "ST4", "card_hash": "8672f4b829", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 9956, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:44:30", "event": "answer", "station": "ST4", "card_hash": "c5dc9a5bc6", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 15540, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:44:49", "event": "tag", "station": "ST4", "card_hash": "cbb75233fd"}
+{"ts": "2026-11-10T10:44:56", "event": "tag", "station": "ST2", "card_hash": "d93782df4b"}
+{"ts": "2026-11-10T10:44:59", "event": "answer", "station": "ST4", "card_hash": "cbb75233fd", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 6650, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:45:06", "event": "answer", "station": "ST2", "card_hash": "d93782df4b", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 6840, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:45:11", "event": "answer", "station": "ST2", "card_hash": "d93782df4b", "attempt": 2, "choice": 1, "correct": 0, "rt_ms": 6525, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:45:51", "event": "tag", "station": "ST2", "card_hash": "242c2c1afe"}
+{"ts": "2026-11-10T10:45:51", "event": "tag", "station": "ST4", "card_hash": "67dbc75b07"}
+{"ts": "2026-11-10T10:46:00", "event": "answer", "station": "ST2", "card_hash": "242c2c1afe", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 6338, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:46:23", "event": "timeout", "station": "ST4", "card_hash": "67dbc75b07", "hint": 0}
+{"ts": "2026-11-10T10:46:50", "event": "tag", "station": "ST3", "card_hash": "77b241e0af"}
+{"ts": "2026-11-10T10:46:57", "event": "answer", "station": "ST3", "card_hash": "77b241e0af", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 4361, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:47:02", "event": "answer", "station": "ST3", "card_hash": "77b241e0af", "attempt": 2, "choice": 2, "correct": 0, "rt_ms": 2401, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:47:37", "event": "tag", "station": "ST2", "card_hash": "b52bf2654c"}
+{"ts": "2026-11-10T10:47:48", "event": "answer", "station": "ST2", "card_hash": "b52bf2654c", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 7940, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:47:50", "event": "tag", "station": "ST2", "card_hash": "5357167f2c"}
+{"ts": "2026-11-10T10:48:02", "event": "answer", "station": "ST2", "card_hash": "5357167f2c", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 9242, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:48:05", "event": "tag", "station": "ST4", "card_hash": "dbf3759360"}
+{"ts": "2026-11-10T10:48:05", "event": "tag", "station": "ST3", "card_hash": "0c31b592fa"}
+{"ts": "2026-11-10T10:48:07", "event": "answer", "station": "ST2", "card_hash": "5357167f2c", "attempt": 2, "choice": 1, "correct": 0, "rt_ms": 9042, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:48:13", "event": "answer", "station": "ST4", "card_hash": "dbf3759360", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 4581, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:48:13", "event": "answer", "station": "ST3", "card_hash": "0c31b592fa", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 4205, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:48:16", "event": "tag", "station": "ST3", "card_hash": "4a7fb383d0"}
+{"ts": "2026-11-10T10:48:18", "event": "answer", "station": "ST3", "card_hash": "0c31b592fa", "attempt": 2, "choice": 3, "correct": 1, "rt_ms": 4465, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:48:24", "event": "tag", "station": "ST3", "card_hash": "6fa75fa344"}
+{"ts": "2026-11-10T10:48:25", "event": "answer", "station": "ST3", "card_hash": "4a7fb383d0", "attempt": 1, "choice": 3, "correct": 1, "rt_ms": 6898, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:48:32", "event": "answer", "station": "ST3", "card_hash": "6fa75fa344", "attempt": 1, "choice": 2, "correct": 0, "rt_ms": 5069, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:48:37", "event": "answer", "station": "ST3", "card_hash": "6fa75fa344", "attempt": 2, "choice": 1, "correct": 0, "rt_ms": 6945, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:48:55", "event": "tag", "station": "ST3", "card_hash": "fc4f134b01"}
+{"ts": "2026-11-10T10:49:04", "event": "answer", "station": "ST3", "card_hash": "fc4f134b01", "attempt": 1, "choice": 2, "correct": 0, "rt_ms": 5783, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:49:09", "event": "answer", "station": "ST3", "card_hash": "fc4f134b01", "attempt": 2, "choice": 1, "correct": 0, "rt_ms": 5333, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:49:16", "event": "tag", "station": "ST3", "card_hash": "e6ba051802"}
+{"ts": "2026-11-10T10:49:26", "event": "answer", "station": "ST3", "card_hash": "e6ba051802", "attempt": 1, "choice": 2, "correct": 0, "rt_ms": 6672, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:49:31", "event": "answer", "station": "ST3", "card_hash": "e6ba051802", "attempt": 2, "choice": 1, "correct": 0, "rt_ms": 4424, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:49:34", "event": "tag", "station": "ST2", "card_hash": "65e8bc525d"}
+{"ts": "2026-11-10T10:50:06", "event": "timeout", "station": "ST2", "card_hash": "65e8bc525d", "hint": 0}
+{"ts": "2026-11-10T10:50:06", "event": "tag", "station": "ST4", "card_hash": "2af9976d5c"}
+{"ts": "2026-11-10T10:50:08", "event": "tag", "station": "ST3", "card_hash": "92dd8acf5a"}
+{"ts": "2026-11-10T10:50:12", "event": "tag", "station": "ST4", "card_hash": "37c4d25dc9"}
+{"ts": "2026-11-10T10:50:17", "event": "answer", "station": "ST3", "card_hash": "92dd8acf5a", "attempt": 1, "choice": 2, "correct": 0, "rt_ms": 6432, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:50:18", "event": "answer", "station": "ST4", "card_hash": "2af9976d5c", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 9407, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:50:18", "event": "tag", "station": "ST3", "card_hash": "1cef3a86dd"}
+{"ts": "2026-11-10T10:50:22", "event": "answer", "station": "ST3", "card_hash": "92dd8acf5a", "attempt": 2, "choice": 3, "correct": 1, "rt_ms": 3545, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:50:26", "event": "answer", "station": "ST4", "card_hash": "37c4d25dc9", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 10917, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:50:31", "event": "answer", "station": "ST4", "card_hash": "37c4d25dc9", "attempt": 2, "choice": 3, "correct": 0, "rt_ms": 7615, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:50:32", "event": "answer", "station": "ST3", "card_hash": "1cef3a86dd", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 11239, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:50:37", "event": "answer", "station": "ST3", "card_hash": "1cef3a86dd", "attempt": 2, "choice": 2, "correct": 0, "rt_ms": 3959, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:51:32", "event": "tag", "station": "ST3", "card_hash": "874781918c"}
+{"ts": "2026-11-10T10:51:34", "event": "tag", "station": "ST3", "card_hash": "d7332a28d6"}
+{"ts": "2026-11-10T10:51:42", "event": "answer", "station": "ST3", "card_hash": "874781918c", "attempt": 1, "choice": 3, "correct": 1, "rt_ms": 6919, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:51:43", "event": "tag", "station": "ST3", "card_hash": "3f66aeb2b6"}
+{"ts": "2026-11-10T10:51:47", "event": "answer", "station": "ST3", "card_hash": "d7332a28d6", "attempt": 1, "choice": 3, "correct": 1, "rt_ms": 10631, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:51:52", "event": "answer", "station": "ST3", "card_hash": "3f66aeb2b6", "attempt": 1, "choice": 3, "correct": 1, "rt_ms": 5566, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:52:18", "event": "tag", "station": "ST3", "card_hash": "a5ac57803b"}
+{"ts": "2026-11-10T10:52:29", "event": "answer", "station": "ST3", "card_hash": "a5ac57803b", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 7823, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:52:34", "event": "answer", "station": "ST3", "card_hash": "a5ac57803b", "attempt": 2, "choice": 3, "correct": 1, "rt_ms": 2830, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:53:04", "event": "tag", "station": "ST3", "card_hash": "ff309ffce3"}
+{"ts": "2026-11-10T10:53:15", "event": "answer", "station": "ST3", "card_hash": "ff309ffce3", "attempt": 1, "choice": 3, "correct": 1, "rt_ms": 8065, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:53:20", "event": "tag", "station": "ST4", "card_hash": "0b1cd2a814"}
+{"ts": "2026-11-10T10:53:39", "event": "answer", "station": "ST4", "card_hash": "0b1cd2a814", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 15323, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:54:13", "event": "tag", "station": "ST3", "card_hash": "8672f4b829"}
+{"ts": "2026-11-10T10:54:29", "event": "answer", "station": "ST3", "card_hash": "8672f4b829", "attempt": 1, "choice": 3, "correct": 1, "rt_ms": 13175, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:54:30", "event": "tag", "station": "ST3", "card_hash": "dbf3759360"}
+{"ts": "2026-11-10T10:54:39", "event": "answer", "station": "ST3", "card_hash": "dbf3759360", "attempt": 1, "choice": 3, "correct": 1, "rt_ms": 6388, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:56:27", "event": "tag", "station": "ST4", "card_hash": "6fa75fa344"}
+{"ts": "2026-11-10T10:56:37", "event": "answer", "station": "ST4", "card_hash": "6fa75fa344", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 6842, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:56:54", "event": "tag", "station": "ST3", "card_hash": "d93782df4b"}
+{"ts": "2026-11-10T10:57:04", "event": "tag", "station": "ST4", "card_hash": "874781918c"}
+{"ts": "2026-11-10T10:57:06", "event": "answer", "station": "ST3", "card_hash": "d93782df4b", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 9180, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:57:11", "event": "answer", "station": "ST3", "card_hash": "d93782df4b", "attempt": 2, "choice": 3, "correct": 1, "rt_ms": 3585, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:57:14", "event": "answer", "station": "ST4", "card_hash": "874781918c", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 6586, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:57:19", "event": "answer", "station": "ST4", "card_hash": "874781918c", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 5422, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:57:30", "event": "tag", "station": "ST3", "card_hash": "65e8bc525d"}
+{"ts": "2026-11-10T10:57:31", "event": "tag", "station": "ST3", "card_hash": "b52bf2654c"}
+{"ts": "2026-11-10T10:57:38", "event": "answer", "station": "ST3", "card_hash": "b52bf2654c", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 4338, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:57:41", "event": "answer", "station": "ST3", "card_hash": "65e8bc525d", "attempt": 1, "choice": 2, "correct": 0, "rt_ms": 8599, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:57:43", "event": "answer", "station": "ST3", "card_hash": "b52bf2654c", "attempt": 2, "choice": 3, "correct": 1, "rt_ms": 3249, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:57:46", "event": "answer", "station": "ST3", "card_hash": "65e8bc525d", "attempt": 2, "choice": 1, "correct": 0, "rt_ms": 4777, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:58:09", "event": "tag", "station": "ST4", "card_hash": "92dd8acf5a"}
+{"ts": "2026-11-10T10:58:17", "event": "answer", "station": "ST4", "card_hash": "92dd8acf5a", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 4696, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:58:22", "event": "answer", "station": "ST4", "card_hash": "92dd8acf5a", "attempt": 2, "choice": 1, "correct": 0, "rt_ms": 5897, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:59:02", "event": "tag", "station": "ST4", "card_hash": "5357167f2c"}
+{"ts": "2026-11-10T10:59:08", "event": "tag", "station": "ST3", "card_hash": "c5dc9a5bc6"}
+{"ts": "2026-11-10T10:59:10", "event": "answer", "station": "ST4", "card_hash": "5357167f2c", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 4738, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:59:27", "event": "answer", "station": "ST3", "card_hash": "c5dc9a5bc6", "attempt": 1, "choice": 3, "correct": 1, "rt_ms": 15665, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:59:32", "event": "tag", "station": "ST3", "card_hash": "67dbc75b07"}
+{"ts": "2026-11-10T10:59:35", "event": "tag", "station": "ST4", "card_hash": "3f66aeb2b6"}
+{"ts": "2026-11-10T10:59:35", "event": "tag", "station": "ST4", "card_hash": "0c31b592fa"}
+{"ts": "2026-11-10T10:59:41", "event": "answer", "station": "ST3", "card_hash": "67dbc75b07", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 5746, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:59:46", "event": "answer", "station": "ST3", "card_hash": "67dbc75b07", "attempt": 2, "choice": 2, "correct": 0, "rt_ms": 1880, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:59:51", "event": "tag", "station": "ST4", "card_hash": "a5ac57803b"}
+{"ts": "2026-11-10T10:59:52", "event": "answer", "station": "ST4", "card_hash": "0c31b592fa", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 13176, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T10:59:57", "event": "answer", "station": "ST4", "card_hash": "0c31b592fa", "attempt": 2, "choice": 3, "correct": 0, "rt_ms": 3964, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:00:00", "event": "answer", "station": "ST4", "card_hash": "a5ac57803b", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 6368, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:00:03", "event": "tag", "station": "ST4", "card_hash": "fc4f134b01"}
+{"ts": "2026-11-10T11:00:05", "event": "answer", "station": "ST4", "card_hash": "a5ac57803b", "attempt": 2, "choice": 3, "correct": 0, "rt_ms": 2211, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:00:07", "event": "timeout", "station": "ST4", "card_hash": "3f66aeb2b6", "hint": 0}
+{"ts": "2026-11-10T11:00:09", "event": "answer", "station": "ST4", "card_hash": "fc4f134b01", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 3910, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:00:14", "event": "answer", "station": "ST4", "card_hash": "fc4f134b01", "attempt": 2, "choice": 1, "correct": 0, "rt_ms": 14131, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:01:27", "event": "tag", "station": "ST3", "card_hash": "242c2c1afe"}
+{"ts": "2026-11-10T11:01:31", "event": "tag", "station": "ST3", "card_hash": "cbb75233fd"}
+{"ts": "2026-11-10T11:01:35", "event": "answer", "station": "ST3", "card_hash": "242c2c1afe", "attempt": 1, "choice": 3, "correct": 1, "rt_ms": 5535, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:01:49", "event": "answer", "station": "ST3", "card_hash": "cbb75233fd", "attempt": 1, "choice": 2, "correct": 0, "rt_ms": 15174, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:01:54", "event": "answer", "station": "ST3", "card_hash": "cbb75233fd", "attempt": 2, "choice": 3, "correct": 1, "rt_ms": 4644, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:02:23", "event": "tag", "station": "ST3", "card_hash": "37c4d25dc9"}
+{"ts": "2026-11-10T11:02:33", "event": "answer", "station": "ST3", "card_hash": "37c4d25dc9", "attempt": 1, "choice": 2, "correct": 0, "rt_ms": 6762, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:02:38", "event": "answer", "station": "ST3", "card_hash": "37c4d25dc9", "attempt": 2, "choice": 1, "correct": 0, "rt_ms": 11452, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:02:51", "event": "tag", "station": "ST4", "card_hash": "65e8bc525d"}
+{"ts": "2026-11-10T11:02:53", "event": "tag", "station": "ST4", "card_hash": "77b241e0af"}
+{"ts": "2026-11-10T11:02:56", "event": "tag", "station": "ST4", "card_hash": "b52bf2654c"}
+{"ts": "2026-11-10T11:03:01", "event": "answer", "station": "ST4", "card_hash": "77b241e0af", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 5321, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:03:04", "event": "answer", "station": "ST4", "card_hash": "65e8bc525d", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 10279, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:03:06", "event": "answer", "station": "ST4", "card_hash": "77b241e0af", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 4425, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:03:07", "event": "answer", "station": "ST4", "card_hash": "b52bf2654c", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 8062, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:03:09", "event": "answer", "station": "ST4", "card_hash": "65e8bc525d", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 4837, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:03:12", "event": "answer", "station": "ST4", "card_hash": "b52bf2654c", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 2831, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:03:40", "event": "tag", "station": "ST3", "card_hash": "0b1cd2a814"}
+{"ts": "2026-11-10T11:03:51", "event": "answer", "station": "ST3", "card_hash": "0b1cd2a814", "attempt": 1, "choice": 3, "correct": 1, "rt_ms": 7884, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:05:50", "event": "tag", "station": "ST1", "card_hash": "d7332a28d6"}
+{"ts": "2026-11-10T11:06:01", "event": "answer", "station": "ST1", "card_hash": "d7332a28d6", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 7669, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:06:01", "event": "tag", "station": "ST4", "card_hash": "d93782df4b"}
+{"ts": "2026-11-10T11:06:12", "event": "answer", "station": "ST4", "card_hash": "d93782df4b", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 8227, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:06:17", "event": "answer", "station": "ST4", "card_hash": "d93782df4b", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 3100, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:07:52", "event": "tag", "station": "ST4", "card_hash": "1cef3a86dd"}
+{"ts": "2026-11-10T11:08:01", "event": "answer", "station": "ST4", "card_hash": "1cef3a86dd", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 6602, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:08:03", "event": "tag", "station": "ST4", "card_hash": "e6ba051802"}
+{"ts": "2026-11-10T11:08:24", "event": "join", "profile": "P-1110-0002", "card_hash": "fd9adf2c7a", "age_band": "6-7", "group_id": ""}
+{"ts": "2026-11-10T11:08:35", "event": "timeout", "station": "ST4", "card_hash": "e6ba051802", "hint": 0}
+{"ts": "2026-11-10T11:11:39", "event": "tag", "station": "ST3", "card_hash": "5357167f2c"}
+{"ts": "2026-11-10T11:11:48", "event": "answer", "station": "ST3", "card_hash": "5357167f2c", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 5374, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:11:53", "event": "answer", "station": "ST3", "card_hash": "5357167f2c", "attempt": 2, "choice": 3, "correct": 1, "rt_ms": 3670, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:13:34", "event": "tag", "station": "ST5", "card_hash": "d7332a28d6"}
+{"ts": "2026-11-10T11:13:46", "event": "answer", "station": "ST5", "card_hash": "d7332a28d6", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 9035, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:16:14", "event": "tag", "station": "ST3", "card_hash": "fd9adf2c7a"}
+{"ts": "2026-11-10T11:16:33", "event": "answer", "station": "ST3", "card_hash": "fd9adf2c7a", "attempt": 1, "choice": 3, "correct": 1, "rt_ms": 16515, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:19:09", "event": "tag", "station": "ST4", "card_hash": "242c2c1afe"}
+{"ts": "2026-11-10T11:19:17", "event": "answer", "station": "ST4", "card_hash": "242c2c1afe", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 4692, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:37:46", "event": "tag", "station": "ST2", "card_hash": "fd9adf2c7a"}
+{"ts": "2026-11-10T11:37:58", "event": "answer", "station": "ST2", "card_hash": "fd9adf2c7a", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 8730, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T11:43:25", "event": "join", "profile": "P-1110-0001", "card_hash": "6f3355ba71", "age_band": "8-9", "group_id": ""}
+{"ts": "2026-11-10T11:56:28", "event": "tag", "station": "ST3", "card_hash": "6f3355ba71"}
+{"ts": "2026-11-10T11:56:33", "event": "answer", "station": "ST3", "card_hash": "6f3355ba71", "attempt": 1, "choice": 3, "correct": 1, "rt_ms": 1848, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T12:05:02", "event": "tag", "station": "ST2", "card_hash": "6f3355ba71"}
+{"ts": "2026-11-10T12:05:15", "event": "answer", "station": "ST2", "card_hash": "6f3355ba71", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 10421, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T12:14:38", "event": "tag", "station": "ST4", "card_hash": "6f3355ba71"}
+{"ts": "2026-11-10T12:14:58", "event": "answer", "station": "ST4", "card_hash": "6f3355ba71", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 17495, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T12:25:35", "event": "tag", "station": "ST1", "card_hash": "6f3355ba71"}
+{"ts": "2026-11-10T12:25:41", "event": "answer", "station": "ST1", "card_hash": "6f3355ba71", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 2938, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T12:29:37", "event": "join", "profile": "P-1110-0003", "card_hash": "dec269b0f2", "age_band": "8-9", "group_id": ""}
+{"ts": "2026-11-10T12:41:43", "event": "tag", "station": "ST5", "card_hash": "6f3355ba71"}
+{"ts": "2026-11-10T12:41:53", "event": "answer", "station": "ST5", "card_hash": "6f3355ba71", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 6703, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T12:41:55", "event": "tag", "station": "ST1", "card_hash": "dec269b0f2"}
+{"ts": "2026-11-10T12:42:02", "event": "answer", "station": "ST1", "card_hash": "dec269b0f2", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 3470, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T12:54:43", "event": "tag", "station": "ST5", "card_hash": "dec269b0f2"}
+{"ts": "2026-11-10T12:54:51", "event": "answer", "station": "ST5", "card_hash": "dec269b0f2", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 4917, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T12:54:56", "event": "answer", "station": "ST5", "card_hash": "dec269b0f2", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 5323, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T13:09:47", "event": "tag", "station": "ST3", "card_hash": "dec269b0f2"}
+{"ts": "2026-11-10T13:09:56", "event": "answer", "station": "ST3", "card_hash": "dec269b0f2", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 5848, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T13:10:01", "event": "answer", "station": "ST3", "card_hash": "dec269b0f2", "attempt": 2, "choice": 3, "correct": 1, "rt_ms": 3872, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T13:23:48", "event": "join", "profile": "P-1110-0005", "card_hash": "deba1df018", "age_band": "8-9", "group_id": ""}
+{"ts": "2026-11-10T13:27:01", "event": "tag", "station": "ST1", "card_hash": "deba1df018"}
+{"ts": "2026-11-10T13:27:10", "event": "answer", "station": "ST1", "card_hash": "deba1df018", "attempt": 1, "choice": 2, "correct": 0, "rt_ms": 5368, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T13:27:15", "event": "answer", "station": "ST1", "card_hash": "deba1df018", "attempt": 2, "choice": 1, "correct": 1, "rt_ms": 2455, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T13:28:22", "event": "tag", "station": "ST2", "card_hash": "dec269b0f2"}
+{"ts": "2026-11-10T13:28:28", "event": "answer", "station": "ST2", "card_hash": "dec269b0f2", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 3258, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T13:44:28", "event": "tag", "station": "ST3", "card_hash": "deba1df018"}
+{"ts": "2026-11-10T13:44:34", "event": "answer", "station": "ST3", "card_hash": "deba1df018", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 2478, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T13:44:39", "event": "answer", "station": "ST3", "card_hash": "deba1df018", "attempt": 2, "choice": 3, "correct": 1, "rt_ms": 3678, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T13:50:12", "event": "tag", "station": "ST4", "card_hash": "deba1df018"}
+{"ts": "2026-11-10T13:50:18", "event": "answer", "station": "ST4", "card_hash": "deba1df018", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 2391, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T13:50:32", "event": "join", "profile": "P-1110-0006", "card_hash": "c8275d79fb", "age_band": "6-7", "group_id": ""}
+{"ts": "2026-11-10T13:52:47", "event": "tag", "station": "ST4", "card_hash": "dec269b0f2"}
+{"ts": "2026-11-10T13:52:55", "event": "answer", "station": "ST4", "card_hash": "dec269b0f2", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 4161, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T13:56:55", "event": "join", "profile": "P-1110-0004", "card_hash": "37806c582a", "age_band": "10-12", "group_id": ""}
+{"ts": "2026-11-10T13:57:26", "event": "tag", "station": "ST5", "card_hash": "deba1df018"}
+{"ts": "2026-11-10T13:57:47", "event": "answer", "station": "ST5", "card_hash": "deba1df018", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 18254, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T13:57:52", "event": "answer", "station": "ST5", "card_hash": "deba1df018", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 8739, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T14:01:42", "event": "tag", "station": "ST5", "card_hash": "c8275d79fb"}
+{"ts": "2026-11-10T14:01:50", "event": "answer", "station": "ST5", "card_hash": "c8275d79fb", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 5066, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T14:08:30", "event": "tag", "station": "ST4", "card_hash": "37806c582a"}
+{"ts": "2026-11-10T14:08:45", "event": "answer", "station": "ST4", "card_hash": "37806c582a", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 11580, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T14:20:38", "event": "tag", "station": "ST2", "card_hash": "c8275d79fb"}
+{"ts": "2026-11-10T14:20:50", "event": "answer", "station": "ST2", "card_hash": "c8275d79fb", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 8589, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T14:31:39", "event": "tag", "station": "ST2", "card_hash": "37806c582a"}
+{"ts": "2026-11-10T14:31:49", "event": "answer", "station": "ST2", "card_hash": "37806c582a", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 7720, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T14:33:06", "event": "join", "profile": "P-1110-0008", "card_hash": "ef63cd3213", "age_band": "8-9", "group_id": ""}
+{"ts": "2026-11-10T14:37:37", "event": "tag", "station": "ST1", "card_hash": "c8275d79fb"}
+{"ts": "2026-11-10T14:37:47", "event": "answer", "station": "ST1", "card_hash": "c8275d79fb", "attempt": 1, "choice": 2, "correct": 0, "rt_ms": 6629, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T14:37:52", "event": "answer", "station": "ST1", "card_hash": "c8275d79fb", "attempt": 2, "choice": 1, "correct": 1, "rt_ms": 9672, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T14:38:54", "event": "tag", "station": "ST3", "card_hash": "ef63cd3213"}
+{"ts": "2026-11-10T14:39:11", "event": "answer", "station": "ST3", "card_hash": "ef63cd3213", "attempt": 1, "choice": 3, "correct": 1, "rt_ms": 14376, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T14:40:19", "event": "join", "profile": "P-1110-0007", "card_hash": "3e3e70a5d3", "age_band": "8-9", "group_id": ""}
+{"ts": "2026-11-10T14:52:03", "event": "tag", "station": "ST2", "card_hash": "ef63cd3213"}
+{"ts": "2026-11-10T14:52:10", "event": "answer", "station": "ST2", "card_hash": "ef63cd3213", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 3955, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T14:52:57", "event": "tag", "station": "ST3", "card_hash": "3e3e70a5d3"}
+{"ts": "2026-11-10T14:53:05", "event": "answer", "station": "ST3", "card_hash": "3e3e70a5d3", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 4813, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T14:53:10", "event": "answer", "station": "ST3", "card_hash": "3e3e70a5d3", "attempt": 2, "choice": 2, "correct": 0, "rt_ms": 3829, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T15:04:27", "event": "tag", "station": "ST4", "card_hash": "ef63cd3213"}
+{"ts": "2026-11-10T15:04:38", "event": "answer", "station": "ST4", "card_hash": "ef63cd3213", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 7695, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T15:05:13", "event": "tag", "station": "ST5", "card_hash": "3e3e70a5d3"}
+{"ts": "2026-11-10T15:05:20", "event": "answer", "station": "ST5", "card_hash": "3e3e70a5d3", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 4663, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T15:13:51", "event": "tag", "station": "ST1", "card_hash": "ef63cd3213"}
+{"ts": "2026-11-10T15:14:06", "event": "answer", "station": "ST1", "card_hash": "ef63cd3213", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 11369, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T15:20:54", "event": "tag", "station": "ST4", "card_hash": "3e3e70a5d3"}
+{"ts": "2026-11-10T15:21:06", "event": "answer", "station": "ST4", "card_hash": "3e3e70a5d3", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 9811, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T15:21:11", "event": "answer", "station": "ST4", "card_hash": "3e3e70a5d3", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 5156, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T15:26:08", "event": "join", "profile": "P-1110-0010", "card_hash": "bb961d91a3", "age_band": "6-7", "group_id": ""}
+{"ts": "2026-11-10T15:29:28", "event": "tag", "station": "ST2", "card_hash": "bb961d91a3"}
+{"ts": "2026-11-10T15:29:44", "event": "answer", "station": "ST2", "card_hash": "bb961d91a3", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 12294, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T15:38:44", "event": "join", "profile": "P-1110-0009", "card_hash": "35a2fd1539", "age_band": "6-7", "group_id": ""}
+{"ts": "2026-11-10T15:43:52", "event": "tag", "station": "ST4", "card_hash": "bb961d91a3"}
+{"ts": "2026-11-10T15:44:04", "event": "answer", "station": "ST4", "card_hash": "bb961d91a3", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 8464, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T15:45:39", "event": "tag", "station": "ST1", "card_hash": "3e3e70a5d3"}
+{"ts": "2026-11-10T15:45:46", "event": "answer", "station": "ST1", "card_hash": "3e3e70a5d3", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 3754, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T15:50:35", "event": "tag", "station": "ST1", "card_hash": "35a2fd1539"}
+{"ts": "2026-11-10T15:50:45", "event": "answer", "station": "ST1", "card_hash": "35a2fd1539", "attempt": 1, "choice": 2, "correct": 0, "rt_ms": 6523, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T15:50:50", "event": "answer", "station": "ST1", "card_hash": "35a2fd1539", "attempt": 2, "choice": 1, "correct": 1, "rt_ms": 2902, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T16:00:20", "event": "tag", "station": "ST3", "card_hash": "35a2fd1539"}
+{"ts": "2026-11-10T16:00:30", "event": "answer", "station": "ST3", "card_hash": "35a2fd1539", "attempt": 1, "choice": 3, "correct": 1, "rt_ms": 7439, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T16:11:38", "event": "tag", "station": "ST4", "card_hash": "35a2fd1539"}
+{"ts": "2026-11-10T16:11:56", "event": "answer", "station": "ST4", "card_hash": "35a2fd1539", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 14597, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T16:19:51", "event": "join", "profile": "P-1110-0012", "card_hash": "70658105b4", "age_band": "8-9", "group_id": ""}
+{"ts": "2026-11-10T16:31:07", "event": "tag", "station": "ST1", "card_hash": "70658105b4"}
+{"ts": "2026-11-10T16:31:14", "event": "answer", "station": "ST1", "card_hash": "70658105b4", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 3782, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T16:33:10", "event": "tag", "station": "ST2", "card_hash": "35a2fd1539"}
+{"ts": "2026-11-10T16:33:19", "event": "answer", "station": "ST2", "card_hash": "35a2fd1539", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 6643, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T16:33:24", "event": "answer", "station": "ST2", "card_hash": "35a2fd1539", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 4307, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T16:46:50", "event": "join", "profile": "P-1110-0011", "card_hash": "11c1aaceae", "age_band": "6-7", "group_id": ""}
+{"ts": "2026-11-10T16:51:45", "event": "tag", "station": "ST4", "card_hash": "70658105b4"}
+{"ts": "2026-11-10T16:52:10", "event": "answer", "station": "ST4", "card_hash": "70658105b4", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 22400, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T16:55:24", "event": "tag", "station": "ST1", "card_hash": "11c1aaceae"}
+{"ts": "2026-11-10T16:55:30", "event": "answer", "station": "ST1", "card_hash": "11c1aaceae", "attempt": 1, "choice": 1, "correct": 1, "rt_ms": 3386, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T17:11:47", "event": "tag", "station": "ST5", "card_hash": "11c1aaceae"}
+{"ts": "2026-11-10T17:11:54", "event": "answer", "station": "ST5", "card_hash": "11c1aaceae", "attempt": 1, "choice": 2, "correct": 1, "rt_ms": 4775, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T17:28:09", "event": "tag", "station": "ST4", "card_hash": "11c1aaceae"}
+{"ts": "2026-11-10T17:28:18", "event": "answer", "station": "ST4", "card_hash": "11c1aaceae", "attempt": 1, "choice": 3, "correct": 0, "rt_ms": 6009, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T17:28:23", "event": "answer", "station": "ST4", "card_hash": "11c1aaceae", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 5940, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T17:29:50", "event": "tag", "station": "ST3", "card_hash": "70658105b4"}
+{"ts": "2026-11-10T17:30:02", "event": "answer", "station": "ST3", "card_hash": "70658105b4", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 9283, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T17:30:07", "event": "answer", "station": "ST3", "card_hash": "70658105b4", "attempt": 2, "choice": 3, "correct": 1, "rt_ms": 4664, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T17:39:50", "event": "tag", "station": "ST5", "card_hash": "70658105b4"}
+{"ts": "2026-11-10T17:39:55", "event": "answer", "station": "ST5", "card_hash": "70658105b4", "attempt": 1, "choice": 1, "correct": 0, "rt_ms": 2130, "hint": 0, "offline": 0}
+{"ts": "2026-11-10T17:40:00", "event": "answer", "station": "ST5", "card_hash": "70658105b4", "attempt": 2, "choice": 2, "correct": 1, "rt_ms": 6636, "hint": 0, "offline": 0}

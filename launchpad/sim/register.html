@@ -1,0 +1,723 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SangSang Launchpad 탐험가 등록</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap">
+<style>
+/* Layout: a launch bay. Left = the child's rocket on its pad (live preview). Right = a 3-step console
+   (rocket shape -> color -> nickname). Tablet landscape first; stacks to one column on phones. */
+:root{
+  --space-0:#0b1030; --space-2:#1d2864; --plum:#2b1f5e;
+  --glass:rgba(255,255,255,.06); --glass-line:rgba(255,255,255,.14);
+  --text:#ffffff; --sub:#b7bfe2; --muted:#8a93c2;
+  --gold:#f4c74c; --gold-hi:#ffe08a; --gold-deep:#b98a19;
+  --ink:#1f1b1e; --ok:#7fd1a5; --warn:#ffb4a8;
+  --font-display:"Jua","Noto Sans KR",system-ui,sans-serif;
+  --font-body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --r-lg:28px;
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--space-0);color:var(--text);font-family:var(--font-body);-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+#nebula{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(1100px 700px at 12% -5%,var(--space-2),transparent 60%),
+             radial-gradient(900px 640px at 105% 105%,var(--plum),transparent 60%)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.app{position:relative;z-index:1;box-sizing:border-box;min-height:100%;max-width:1320px;margin:0 auto;
+  display:flex;flex-direction:column;gap:18px;padding-block:18px 22px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;cursor:default}
+.brand-mark{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#2f3d8c,#161d55);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.brand-mark svg{width:30px;height:40px}
+.brand-name{font-family:var(--font-display);font-size:22px;line-height:1.1}
+.brand-sub{font-size:13px;color:var(--sub);font-weight:700}
+.top-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.steps{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;background:var(--glass);
+  border:1px solid var(--glass-line);color:var(--sub);font-weight:700;font-size:14px}
+.chip .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--text);font-size:13px;font-weight:900}
+.chip.is-now{color:var(--text);border-color:rgba(244,199,76,.6);background:rgba(244,199,76,.12)}
+.chip.is-now .n{background:var(--gold);color:var(--ink)}
+.chip.is-done .n{background:var(--ok);color:var(--ink)}
+.icon-btn{appearance:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--glass-line);background:var(--glass);
+  display:grid;place-items:center;cursor:pointer;color:var(--sub)}
+
+/* stage */
+.stage{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;min-height:0}
+@media (max-width:880px){.stage{grid-template-columns:minmax(0,1fr)}}
+
+.bay{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--glass-line);
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.015) 62%),
+             radial-gradient(120% 70% at 50% 100%,rgba(244,199,76,.18),transparent 62%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 40px 80px -30px rgba(0,0,0,.7);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;padding:52px 20px 26px;min-height:540px;box-sizing:border-box}
+@media (max-width:880px){.bay{min-height:400px}}
+@media (max-width:520px){.grid3{gap:10px}.opt{padding:12px 6px 14px}.opt b{font-size:16px}.opt span:not(.check){display:none}.dot{width:52px;height:52px}.console{padding:20px}.cta{font-size:20px;padding:13px 22px}}
+.bay-label{position:absolute;top:18px;left:22px;font-size:12px;letter-spacing:.16em;color:var(--muted);font-weight:900}
+.rings{position:absolute;left:50%;top:44%;width:560px;height:560px;transform:translate(-50%,-50%);pointer-events:none}
+.rings i{position:absolute;border-radius:50%;border:1.5px dashed rgba(255,255,255,.11)}
+.rings i:nth-child(1){inset:0}.rings i:nth-child(2){inset:70px}.rings i:nth-child(3){inset:140px;border-color:rgba(244,199,76,.18)}
+#preview{position:relative;width:min(290px,64%);aspect-ratio:220/300;animation:float 3.2s ease-in-out infinite;filter:drop-shadow(0 26px 22px rgba(0,0,0,.45))}
+#preview svg{width:100%;height:100%;display:block}
+.pad{position:relative;isolation:isolate;width:min(330px,78%);height:58px;margin-top:-34px}
+.pad::before{content:"";position:absolute;inset:0 0 16px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 30%,#56619f,#262d5e 72%);border:2px solid rgba(255,255,255,.14);box-shadow:inset 0 3px 0 rgba(255,255,255,.14)}
+.pad::after{content:"";position:absolute;left:1px;right:1px;bottom:0;height:34px;z-index:-1;border-radius:0 0 50% 50%/0 0 100% 100%;
+  background:linear-gradient(#1c2254,#0f1438)}
+.plate{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 28px;border-radius:20px;max-width:100%;box-sizing:border-box;
+  background:rgba(10,14,40,.55);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.plate small{font-size:12px;color:var(--muted);font-weight:900;letter-spacing:.1em}
+.plate strong{font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+
+/* console */
+.console{border-radius:var(--r-lg);border:1px solid var(--glass-line);min-width:0;box-sizing:border-box;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 80px -30px rgba(0,0,0,.6);
+  padding:26px;display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-size:12px;letter-spacing:.16em;font-weight:900;color:var(--gold)}
+.q{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.3vw,40px);margin:4px 0 0;line-height:1.15;text-wrap:balance}
+.lead{color:var(--sub);margin:6px 0 0;font-size:16px;line-height:1.5}
+
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.opt{appearance:none;cursor:pointer;text-align:center;border-radius:22px;padding:14px 8px 16px;position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1.5px solid var(--glass-line);
+  box-shadow:0 6px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .14s,box-shadow .14s,border-color .14s,background .14s;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.opt:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.opt.is-on{border-color:var(--gold);background:linear-gradient(180deg,rgba(244,199,76,.22),rgba(244,199,76,.05));
+  box-shadow:0 6px 0 var(--gold-deep),0 0 0 4px rgba(244,199,76,.16),inset 0 1px 0 rgba(255,255,255,.2)}
+.opt .mini{width:100%;max-width:150px;aspect-ratio:220/300}
+.opt .mini svg{width:100%;height:100%;display:block}
+.opt b{font-family:var(--font-display);font-weight:400;font-size:20px}
+.opt span{font-size:13px;color:var(--sub);font-weight:700}
+.check{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--ink);display:none;place-items:center}
+.opt.is-on .check{display:grid}
+.dot{width:68px;height:68px;border-radius:50%;border:4px solid var(--ink);box-shadow:inset 0 -7px 0 rgba(0,0,0,.16),0 6px 14px -6px rgba(0,0,0,.6);margin:4px 0}
+
+.name-card{display:flex;flex-direction:column;align-items:center;gap:16px;padding:26px 18px;border-radius:22px;
+  background:rgba(10,14,40,.45);border:1px solid var(--glass-line)}
+.name-big{font-family:var(--font-display);font-size:clamp(38px,5vw,58px);line-height:1.1;text-align:center;overflow-wrap:anywhere}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.soft{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border-radius:16px;padding:12px 20px;min-height:52px;
+  font-family:var(--font-display);font-size:19px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));
+  border:1.5px solid var(--glass-line);box-shadow:0 5px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .12s,box-shadow .12s}
+.soft:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.soft[aria-pressed="true"]{border-color:var(--gold)}
+#nameInput{font-family:var(--font-display);font-size:26px;text-align:center;padding:12px 18px;border-radius:16px;width:min(340px,100%);box-sizing:border-box;
+  background:rgba(255,255,255,.08);color:var(--text);border:2px solid var(--glass-line);user-select:text;-webkit-user-select:text}
+.hint{font-size:14px;color:var(--sub);text-align:center;margin:0}
+.hint.warn{color:var(--warn)}
+.noscript{border-radius:18px;padding:14px 18px;background:rgba(244,199,76,.14);border:1.5px solid var(--gold);color:var(--text);font-weight:700;line-height:1.5}
+.noscript b{color:var(--gold)}
+
+.nav{margin-top:auto;display:flex;gap:12px;justify-content:space-between;align-items:center}
+.cta{appearance:none;border:0;cursor:pointer;font-family:var(--font-display);font-size:24px;color:var(--ink);
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold));padding:15px 34px;border-radius:18px;min-height:64px;
+  box-shadow:0 7px 0 var(--gold-deep),0 18px 30px -12px rgba(244,199,76,.55);transition:transform .12s,box-shadow .12s}
+.cta:active{transform:translateY(5px);box-shadow:0 2px 0 var(--gold-deep)}
+.ghost{appearance:none;cursor:pointer;font-family:var(--font-display);font-size:20px;color:var(--sub);padding:13px 22px;border-radius:16px;min-height:56px;
+  background:var(--glass);border:1.5px solid var(--glass-line);box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.ghost:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.ghost[disabled]{visibility:hidden}
+
+/* launch + done overlays */
+.overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:radial-gradient(circle at 50% 62%,#212d70,#06091c 70%)}
+.count{font-family:var(--font-display);font-size:min(34vw,220px);color:var(--gold);line-height:1;text-shadow:0 10px 50px rgba(244,199,76,.45);margin-bottom:22vh}
+.count.pop{animation:pop .62s ease-out}
+#launchRocket{position:absolute;left:50%;bottom:9vh;width:min(210px,46vw);aspect-ratio:220/300;transform:translateX(-50%)}
+#launchRocket svg{width:100%;height:100%;display:block}
+#launchRocket.shake{animation:shake .1s linear infinite}
+#launchRocket.liftoff{transition:transform 1.25s cubic-bezier(.55,0,.8,.2);transform:translate(-50%,-150vh)}
+.streaks{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s}
+.streaks.on{opacity:1}
+.streaks i{position:absolute;top:-20%;width:3px;height:130px;border-radius:2px;background:linear-gradient(transparent,rgba(255,255,255,.75));animation:streak .55s linear infinite}
+
+.done-card{width:min(760px,100%);box-sizing:border-box;border-radius:32px;padding:30px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;align-items:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--glass-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 40px 90px -30px rgba(0,0,0,.8);animation:rise .5s ease-out}
+@media (max-width:640px){.done-card{grid-template-columns:minmax(0,1fr);text-align:center;padding:24px}}
+.done-rocket{width:150px;max-width:100%;aspect-ratio:220/300;margin:0 auto;animation:float 3s ease-in-out infinite}
+.done-rocket svg{width:100%;height:100%;display:block}
+.done-name{font-family:var(--font-display);font-size:clamp(34px,4.6vw,48px);line-height:1.1;margin:0;overflow-wrap:anywhere}
+.done-name em{font-style:normal;color:var(--gold)}
+.done-msg{font-size:19px;font-weight:700;margin:10px 0 0;line-height:1.5}
+.board-mini{margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid var(--glass-line);line-height:0}
+.board-mini svg{width:100%;height:auto;display:block}
+.done-foot{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+@media (max-width:640px){.done-foot{justify-content:center}}
+.reset{flex:1;min-width:160px}
+.reset small{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.reset-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.reset-bar i{display:block;height:100%;background:var(--gold);transform-origin:left}
+.reset-bar i.run{animation:drain 15s linear forwards}
+
+/* card wait (kiosk RFID reader) */
+.cw{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;max-width:620px;animation:rise .4s ease-out}
+.cw-art{position:relative;width:260px;height:230px}
+.cw-card{position:absolute;left:50%;top:0;width:170px;height:108px;margin-left:-85px;border-radius:14px;
+  background:linear-gradient(135deg,#ffe08a,#f4c74c 55%,#b98a19);border:3px solid var(--ink);box-shadow:0 14px 24px -8px rgba(0,0,0,.6);
+  animation:cardDip 1.8s ease-in-out infinite;display:grid;place-items:center;font-family:var(--font-display);color:var(--ink);font-size:22px}
+.cw-reader{position:absolute;left:50%;bottom:0;width:220px;height:74px;margin-left:-110px;border-radius:18px;background:linear-gradient(#2f3d8c,#161d55);
+  border:1.5px solid var(--glass-line);display:grid;place-items:center;color:var(--sub);font-weight:900;font-size:13px;letter-spacing:.12em}
+.cw-wave{position:absolute;left:50%;bottom:52px;width:120px;height:40px;margin-left:-60px;border:3px solid rgba(244,199,76,.6);border-bottom:0;border-radius:60px 60px 0 0;animation:pulse 1.4s ease-out infinite;transform-origin:50% 100%}
+.cw-t{font-family:var(--font-display);font-size:38px;margin:0;line-height:1.15}
+.cw-s{font-size:18px;color:var(--sub);margin:0;line-height:1.5;font-weight:700}
+.cw-s b{color:var(--gold)}
+.cw-s.warn{color:var(--warn)}
+.cw .row{margin-top:6px}
+@keyframes cardDip{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(58px) rotate(0)}}
+
+/* dev panel (hidden; key D or long-press the logo) */
+#dev{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+  width:min(420px,calc(100% - 32px));box-sizing:border-box;border-radius:18px;padding:14px;background:rgba(8,11,32,.96);border:1px solid var(--glass-line)}
+#dev header{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:900;color:var(--gold);letter-spacing:.08em}
+#dev pre{margin:10px 0;max-height:260px;overflow:auto;font:12px/1.5 var(--font-mono);color:var(--sub);white-space:pre-wrap;user-select:text;-webkit-user-select:text}
+#dev .row{justify-content:flex-end}
+#dev .soft{font-size:15px;min-height:40px;padding:8px 14px}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes flick{from{transform:scaleY(1)}to{transform:scaleY(1.18)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{0%{transform:translate(-50%,0)}25%{transform:translate(calc(-50% - 3px),1px)}50%{transform:translate(calc(-50% + 3px),0)}75%{transform:translate(calc(-50% - 2px),-1px)}100%{transform:translate(-50%,0)}}
+@keyframes streak{from{transform:translateY(0)}to{transform:translateY(140vh)}}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes pulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.flame{transform-box:fill-box;transform-origin:50% 0;animation:flick .16s ease-in-out infinite alternate}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.4s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+
+<div id="nebula"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<div class="app">
+  <noscript><div class="noscript"><b>지금은 미리보기 모드라 버튼이 움직이지 않아요.</b> 이 화면은 Safari나 Chrome 같은 웹 브라우저에서 열어야 로켓이 나타나고 다음 단계로 넘어가요.</div></noscript>
+  <header class="topbar">
+    <div class="brand" id="brand" title="SangSang Launchpad">
+      <div class="brand-mark" id="brandMark"></div>
+      <div>
+        <div class="brand-name">SangSang Launchpad</div>
+        <div class="brand-sub" data-i="brandSub">탐험가 등록 · 매표소</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="steps" id="chips">
+        <div class="chip" data-chip="1"><span class="n">1</span><span data-i="chip1">로켓</span></div>
+        <div class="chip" data-chip="2"><span class="n">2</span><span data-i="chip2">색깔</span></div>
+        <div class="chip" data-chip="3"><span class="n">3</span><span data-i="chip3">이름</span></div>
+      </div>
+      <button class="icon-btn" id="fsBtn" type="button" aria-label="전체 화면">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="bay" aria-label="내 로켓 미리보기">
+      <div class="bay-label" data-i="bay">LAUNCH BAY · 미리보기</div>
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div id="preview"></div>
+      <div class="pad" aria-hidden="true"></div>
+      <div class="plate"><small data-i="plateLbl">내 로켓 이름</small><strong id="plateName">용감한 혜성</strong></div>
+    </section>
+
+    <section class="console">
+      <div data-step="1">
+        <div class="eyebrow">STEP 1 / 3</div>
+        <h1 class="q" data-i="q1">어떤 로켓을 타고 갈까요?</h1>
+        <p class="lead" data-i="l1">마음에 드는 로켓을 골라요.</p>
+      </div>
+      <div data-step="1" class="grid3" id="shapeGrid"></div>
+
+      <div data-step="2" hidden>
+        <div class="eyebrow">STEP 2 / 3</div>
+        <h1 class="q" data-i="q2">로켓을 무슨 색으로 칠할까요?</h1>
+        <p class="lead" data-i="l2">좋아하는 색을 하나 골라요.</p>
+      </div>
+      <div data-step="2" class="grid3" id="swatchGrid" hidden></div>
+
+      <div data-step="3" hidden>
+        <div class="eyebrow">STEP 3 / 3</div>
+        <h1 class="q" data-i="q3">오늘 쓸 우주 이름을 정해요</h1>
+        <p class="lead" data-i="l3">진짜 이름 대신 우주 이름을 써요.</p>
+      </div>
+      <div data-step="3" class="name-card" hidden>
+        <div class="name-big" id="nameBig">용감한 혜성</div>
+        <div class="row">
+          <button class="soft" id="rerollBtn" type="button">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+            <span data-i="reroll">다시 뽑기</span>
+          </button>
+          <button class="soft" id="customBtn" type="button" aria-pressed="false" data-i="custom">이름 고치기</button>
+        </div>
+        <input id="nameInput" type="text" maxlength="8" autocomplete="off" placeholder="8글자까지" aria-label="우주 이름 직접 쓰기" hidden>
+        <p class="hint" id="nameHint">한글·영어·숫자로 8글자까지 쓸 수 있어요.</p>
+      </div>
+
+      <div class="nav">
+        <button class="ghost" id="prevBtn" type="button">이전</button>
+        <button class="cta" id="nextBtn" type="button">다음</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="overlay" id="launch" hidden aria-live="assertive">
+  <div class="streaks" id="streaks"></div>
+  <div class="count" id="count">3</div>
+  <div id="launchRocket"></div>
+</div>
+
+<div class="overlay" id="cardWait" hidden aria-live="polite">
+  <div class="cw">
+    <div class="cw-art" aria-hidden="true"><div class="cw-wave"></div><div class="cw-reader">RFID READER</div><div class="cw-card">탑승권</div></div>
+    <p class="cw-t" data-i="cwT">RFID 카드를 리더기에 대 주세요</p>
+    <p class="cw-s" id="cwSub">이 카드가 <b id="cwName">용감한 혜성</b> 로켓의 탑승권이 돼요</p>
+    <div class="row">
+      <button class="ghost" id="cwCancel" type="button" data-i="cwCancel">이전으로</button>
+      <button class="soft" id="cwSkip" type="button" hidden data-i="cwSkip">카드 없이 출발 (테스트)</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="done" hidden>
+  <div class="done-card">
+    <div class="done-rocket" id="doneRocket"></div>
+    <div>
+      <p class="done-name"><em id="doneName">용감한 혜성</em><span data-i="doneTail">, 출발 완료!</span></p>
+      <p class="done-msg" data-i="doneMsg"></p>
+      <div class="board-mini" id="boardMini"></div>
+      <div class="done-foot">
+        <button class="cta" id="againBtn" type="button" data-i="again">다음 탐험가 등록</button>
+        <div class="reset"><small id="resetText">15초 뒤 처음 화면으로 돌아가요</small><div class="reset-bar"><i id="resetBar"></i></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<aside id="dev" hidden aria-label="개발용 메시지 확인">
+  <header><span>JOIN MESSAGE · 개발용</span><button class="soft" id="devClose" type="button">닫기</button></header>
+  <pre id="devJson">아직 보낸 메시지가 없어요. 등록을 한 번 끝내면 여기에 보여요.</pre>
+  <div class="row"><button class="soft" id="devCopy" type="button">복사</button></div>
+</aside>
+
+<script>
+(() => {
+  // ───────────────────────── data ─────────────────────────
+  const INK = '#1f1b1e';
+  // ───────── language (ko / en) ─────────
+  let LANG = 'ko';
+  try { const m = /[?&]lang=(en|ko)/.exec(location.search); if (m) LANG = m[1]; } catch (e) {}
+  const I18N = {
+    ko: { brandSub: '탐험가 등록 · 매표소', chip1: '로켓', chip2: '색깔', chip3: '이름', bay: 'LAUNCH BAY · 미리보기', plateLbl: '내 로켓 이름',
+      q1: '어떤 로켓을 타고 갈까요?', l1: '마음에 드는 로켓을 골라요.', q2: '로켓을 무슨 색으로 칠할까요?', l2: '좋아하는 색을 하나 골라요.',
+      q3: '오늘 쓸 우주 이름을 정해요', l3: '진짜 이름 대신 우주 이름을 써요.', reroll: '다시 뽑기', custom: '이름 고치기', ph: '{n}글자까지',
+      hintBase: '한글·영어·숫자로 {n}글자까지 쓸 수 있어요.', hintEdit: '뽑은 이름을 고쳐도 돼요. {n}글자까지예요.', hintBad: '한글·영어·숫자만 쓸 수 있어요. 글자를 다 완성해 주세요.',
+      hintGood: '좋아요! 이 이름이 큰 화면에 나와요.', hintCheck: '이름을 다시 확인해 주세요. {n}글자까지예요.',
+      prev: '이전', next: '다음', ready: '출발 준비 완료!', spaceName: '우주 이름', liftoff: '발사!',
+      cwT: 'RFID 카드를 리더기에 대 주세요', cwSub: '이 카드가 <b>{name}</b> 로켓의 탑승권이 돼요', cwUsed: "이미 '{name}' 로켓이 쓰고 있는 카드예요. 다른 카드를 대 주세요.",
+      cwCancel: '이전으로', cwSkip: '카드 없이 출발 (테스트)',
+      doneTail: ', 출발 완료!', doneMsg: '큰 화면 출발선에서 내 로켓을 찾아봐요! 이제 카드를 들고 전시에 가서 톡 찍어요.', again: '다음 탐험가 등록',
+      reset: '{n}초 뒤 처음 화면으로 돌아가요', boardMini: '메인 스크린 · 예시 화면' },
+    en: { brandSub: 'Explorer Check-in · Ticket Desk', chip1: 'Rocket', chip2: 'Color', chip3: 'Name', bay: 'LAUNCH BAY · PREVIEW', plateLbl: 'My rocket',
+      q1: 'Which rocket will you fly?', l1: 'Pick the rocket you like.', q2: 'What color is your rocket?', l2: 'Pick your favorite color.',
+      q3: 'Choose your space name', l3: 'Use a space name instead of your real name.', reroll: 'Shuffle', custom: 'Edit name', ph: 'Up to {n} letters',
+      hintBase: 'Letters and numbers, up to {n}.', hintEdit: 'You can change the name. Up to {n} letters.', hintBad: 'Please use letters and numbers only.',
+      hintGood: 'Great! This name will show on the big screen.', hintCheck: 'Please check the name. Up to {n} letters.',
+      prev: 'Back', next: 'Next', ready: 'Ready for launch!', spaceName: 'Space name', liftoff: 'Liftoff!',
+      cwT: 'Tap your RFID card on the reader', cwSub: 'This card becomes the boarding pass for <b>{name}</b>', cwUsed: "This card already belongs to '{name}'. Please use another card.",
+      cwCancel: 'Back', cwSkip: 'Launch without card (test)',
+      doneTail: ' is on the way!', doneMsg: 'Find your rocket at the start line on the big screen! Now take your card and tap it at each exhibit.', again: 'Next explorer',
+      reset: 'Back to the start in {n}s', boardMini: 'Main screen · example' }
+  };
+  const t = (k, v = {}) => { let s = (I18N[LANG] || I18N.ko)[k]; if (s === undefined) s = I18N.ko[k]; for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
+  const PALETTES = [
+    { id: 'sunny',    name: '햇살 노랑',   en: 'Sunny',      body: '#f6c94c', accent: '#ee8a4d' },
+    { id: 'coral',    name: '코랄 레드',   en: 'Coral',      body: '#ef8d84', accent: '#f6c94c' },
+    { id: 'sky',      name: '하늘 파랑',   en: 'Sky blue',   body: '#67aae1', accent: '#f6c94c' },
+    { id: 'mint',     name: '민트',        en: 'Mint',       body: '#8fd3c1', accent: '#ef8d84' },
+    { id: 'lavender', name: '라벤더',      en: 'Lavender',   body: '#a49fe0', accent: '#f2b5c8' },
+    { id: 'pink',     name: '솜사탕 핑크', en: 'Candy pink', body: '#f2b5c8', accent: '#a49fe0' },
+  ];
+  const SHAPES = [
+    { id: 'classic', name: '기본 로켓', desc: '균형 잡힌 기본형', en: ['Classic', 'Nice and balanced'],
+      body: 'M 0 -112 C 46 -76 58 -12 49 80 L -49 80 C -58 -12 -46 -76 0 -112 Z', capY: -50, hx: 24,
+      fins: ['M -45 18 C -86 36 -99 68 -94 100 L -45 76 Z', 'M 45 18 C 86 36 99 68 94 100 L 45 76 Z'],
+      windows: [[0, -4, 28]], nozzle: 56 },
+    { id: 'chubby', name: '통통 로켓', desc: '동글동글 튼튼', en: ['Chubby', 'Round and strong'],
+      body: 'M 0 -98 C 66 -86 74 -8 62 80 L -62 80 C -74 -8 -66 -86 0 -98 Z', capY: -52, hx: 32,
+      fins: ['M -58 28 C -94 40 -104 74 -96 102 L -60 80 Z', 'M 58 28 C 94 40 104 74 96 102 L 60 80 Z'],
+      windows: [[0, 4, 33]], nozzle: 64 },
+    { id: 'sleek', name: '날쌘 로켓', desc: '길쭉하고 빠르게', en: ['Speedy', 'Long and fast'],
+      body: 'M 0 -122 C 30 -92 40 -20 35 80 L -35 80 C -40 -20 -30 -92 0 -122 Z', capY: -66, hx: 17,
+      fins: ['M -33 4 L -86 72 L -84 106 L -34 80 Z', 'M 33 4 L 86 72 L 84 106 L 34 80 Z'],
+      windows: [[0, -22, 22], [0, 32, 12]], nozzle: 44 },
+  ];
+  const ADJ = [['용감한', 'Brave'], ['반짝이는', 'Shiny'], ['씩씩한', 'Bold'], ['신나는', 'Happy'], ['똑똑한', 'Smart'], ['다정한', 'Kind'], ['날쌘', 'Swift'], ['꿈꾸는', 'Dreamy'], ['튼튼한', 'Strong'], ['상냥한', 'Gentle'], ['명랑한', 'Cheery'], ['빛나는', 'Bright']];
+  const NOUN = [['혜성', 'Comet'], ['별똥별', 'Meteor'], ['토성', 'Saturn'], ['은하수', 'Galaxy'], ['달토끼', 'Bunny'], ['우주곰', 'Bear'], ['별빛', 'Spark'], ['유성', 'Star'], ['우주고래', 'Whale'], ['펭귄', 'Penguin'], ['목성', 'Jupiter'], ['로켓', 'Rocket']];
+  const nameMax = () => LANG === 'en' ? 14 : 8;
+  const NAME_RE = /^[가-힣a-zA-Z0-9 ]+$/;
+  const nameOk = v => !!v && v.length <= nameMax() && NAME_RE.test(v);
+  const nameOf = ni => ADJ[ni[0]][LANG === 'en' ? 1 : 0] + ' ' + NOUN[ni[1]][LANG === 'en' ? 1 : 0];
+  const shpName = s => LANG === 'en' ? s.en[0] : s.name;
+  const palName = p => LANG === 'en' ? p.en : p.name;
+  const pal = id => PALETTES.find(p => p.id === id);
+  const shp = id => SHAPES.find(s => s.id === id);
+
+  // ─────────────────────── rocket drawing ───────────────────────
+  function mix(hex, to, t) {
+    const a = parseInt(hex.slice(1), 16), b = parseInt(to.slice(1), 16);
+    const ch = (x, s) => (x >> s) & 255;
+    const m = s => Math.round(ch(a, s) + (ch(b, s) - ch(a, s)) * t);
+    return '#' + ((1 << 24) + (m(16) << 16) + (m(8) << 8) + m(0)).toString(16).slice(1);
+  }
+  let uidN = 0;
+  function rocketInner(shapeId, colorId, opt = {}) {
+    const s = shp(shapeId), p = pal(colorId), u = 'r' + (++uidN);
+    const flame = opt.flame !== false;
+    const g = [];
+    g.push(`<defs>
+      <linearGradient id="${u}b" x1="0" x2="1"><stop offset="0" stop-color="${mix(p.body, '#ffffff', .4)}"/><stop offset=".46" stop-color="${p.body}"/><stop offset="1" stop-color="${mix(p.body, '#000000', .24)}"/></linearGradient>
+      <linearGradient id="${u}a" x1="0" x2="1"><stop offset="0" stop-color="${mix(p.accent, '#ffffff', .32)}"/><stop offset=".5" stop-color="${p.accent}"/><stop offset="1" stop-color="${mix(p.accent, '#000000', .22)}"/></linearGradient>
+      <radialGradient id="${u}w" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#eef7ff"/><stop offset=".55" stop-color="#a6cdf2"/><stop offset="1" stop-color="#5c84c2"/></radialGradient>
+      <linearGradient id="${u}n" x1="0" x2="1"><stop offset="0" stop-color="#d9dde9"/><stop offset="1" stop-color="#727a96"/></linearGradient>
+      <clipPath id="${u}c"><path d="${s.body}"/></clipPath>
+    </defs>`);
+    if (flame) {
+      g.push(`<g class="flame"><path d="M -22 90 C -26 122 -9 136 0 160 C 9 136 26 122 22 90 Z" fill="#f6a04c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M -11 92 C -13 114 -4 126 0 140 C 4 126 13 114 11 92 Z" fill="#fde58a"/></g>`);
+    }
+    g.push(`<rect x="${-s.nozzle / 2}" y="76" width="${s.nozzle}" height="18" rx="6" fill="url(#${u}n)" stroke="${INK}" stroke-width="5"/>`);
+    s.fins.forEach(d => g.push(`<path d="${d}" fill="url(#${u}a)" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`));
+    g.push(`<path d="${s.body}" fill="url(#${u}b)"/>`);
+    g.push(`<g clip-path="url(#${u}c)">
+      <rect x="-130" y="-140" width="260" height="${s.capY + 140}" fill="url(#${u}a)"/>
+      <line x1="-130" x2="130" y1="${s.capY}" y2="${s.capY}" stroke="${INK}" stroke-width="5"/>
+      <ellipse cx="${-s.hx}" cy="-4" rx="8" ry="56" fill="#ffffff" opacity=".3"/>
+      <rect x="-130" y="54" width="260" height="40" fill="#000000" opacity=".08"/>
+    </g>`);
+    g.push(`<path d="${s.body}" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`);
+    s.windows.forEach(([cx, cy, r], i) => {
+      g.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${u}w)" stroke="${INK}" stroke-width="6"/>`);
+      g.push(`<circle cx="${cx}" cy="${cy}" r="${r - 6}" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2.5"/>`);
+      if (i === 0 && opt.face !== false) {
+        const e = r * 0.11;
+        g.push(`<circle cx="${cx - r * .32}" cy="${cy - r * .06}" r="${e}" fill="${INK}"/><circle cx="${cx + r * .32}" cy="${cy - r * .06}" r="${e}" fill="${INK}"/>`);
+        g.push(`<path d="M ${cx - r * .3} ${cy + r * .22} Q ${cx} ${cy + r * .52} ${cx + r * .3} ${cy + r * .22}" fill="none" stroke="${INK}" stroke-width="${Math.max(3, r * .12)}" stroke-linecap="round"/>`);
+        g.push(`<ellipse cx="${cx - r * .55}" cy="${cy + r * .22}" rx="${r * .14}" ry="${r * .09}" fill="#f3a38f" opacity=".75"/><ellipse cx="${cx + r * .55}" cy="${cy + r * .22}" rx="${r * .14}" ry="${r * .09}" fill="#f3a38f" opacity=".75"/>`);
+      }
+      g.push(`<path d="M ${cx - r * .62} ${cy - r * .25} A ${r * .7} ${r * .7} 0 0 1 ${cx - r * .15} ${cy - r * .66}" fill="none" stroke="#ffffff" stroke-width="${Math.max(2.5, r * .13)}" stroke-linecap="round" opacity=".9"/>`);
+    });
+    return g.join('');
+  }
+  const rocketSVG = (shape, color, opt) =>
+    `<svg viewBox="-110 -130 220 300" role="img" aria-label="${shpName(shp(shape))}, ${palName(pal(color))}">${rocketInner(shape, color, opt)}</svg>`;
+
+  function boardMini(name, shape, color) {
+    const others = [['classic', 'coral', 300, 132], ['chubby', 'mint', 196, 98], ['sleek', 'lavender', 252, 64], ['classic', 'sunny', 120, 104], ['chubby', 'pink', 330, 66]];
+    const at = (x, y, w, sh, co, face) => `<svg x="${x - w / 2}" y="${y - w * 1.36 / 2}" width="${w}" height="${w * 1.36}" viewBox="-110 -130 220 300">${rocketInner(sh, co, { flame: true, face })}</svg>`;
+    const label = Math.min(296, Math.max(128, 60 + name.length * (/[가-힣]/.test(name) ? 15 : 8.6)));
+    return `<svg viewBox="0 0 400 210" role="img" aria-label="메인 스크린보드 출발선에 내 로켓이 보이는 그림">
+      <rect width="400" height="210" fill="#1d2550"/>
+      <circle cx="200" cy="-230" r="270" fill="#f4c74c" stroke="${INK}" stroke-width="4"/>
+      <circle cx="188" cy="24" r="3.2" fill="${INK}"/><circle cx="212" cy="24" r="3.2" fill="${INK}"/>
+      <path d="M 191 31 Q 200 37 209 31" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
+      ${[310, 350, 390, 430].map(r => `<circle cx="200" cy="-230" r="${r}" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-dasharray="5 6"/>`).join('')}
+      ${others.map(([sh, co, x, y]) => at(x, y, 22, sh, co, false)).join('')}
+      <circle class="pulse" cx="62" cy="176" r="24" fill="none" stroke="#f4c74c" stroke-width="3"/>
+      ${at(62, 172, 34, shape, color, true)}
+      <rect x="92" y="160" width="${label}" height="28" rx="14" fill="#f4c74c" stroke="${INK}" stroke-width="2.5"/>
+      <text x="${92 + label / 2}" y="179" text-anchor="middle" font-family="Jua, sans-serif" font-size="15" fill="${INK}">NEW · ${esc(name)}</text>
+      <text x="388" y="200" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="10" font-weight="700" fill="#8a93c2">${t('boardMini')}</text>
+    </svg>`;
+  }
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ───────────────────────── state ─────────────────────────
+  const $ = s => document.querySelector(s);
+  const randInt = n => Math.floor(Math.random() * n);
+  function randomPair(prev) {
+    let ni = [0, 0];
+    for (let i = 0; i < 40; i++) {
+      ni = [randInt(ADJ.length), randInt(NOUN.length)];
+      const ok = ADJ[ni[0]][0].length + NOUN[ni[1]][0].length + 1 <= 8 && ADJ[ni[0]][1].length + NOUN[ni[1]][1].length + 1 <= 14;
+      if (ok && (!prev || ni[0] !== prev[0] || ni[1] !== prev[1])) break;
+    }
+    return ni;
+  }
+  const fresh = () => { const ni = randomPair(null); return { step: 1, shape: 'classic', color: 'sky', ni, name: nameOf(ni), custom: false }; };
+  let state = fresh();
+
+  // ─────────────────────── build options ───────────────────────
+  const shapeGrid = $('#shapeGrid'), swatchGrid = $('#swatchGrid');
+  const checkSVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+  SHAPES.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.dataset.shape = s.id;
+    b.innerHTML = `<span class="check">${checkSVG}</span><div class="mini"></div><b>${shpName(s)}</b><span>${LANG === 'en' ? s.en[1] : s.desc}</span>`;
+    b.addEventListener('click', () => { state.shape = s.id; render(); });
+    shapeGrid.appendChild(b);
+  });
+  PALETTES.forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.dataset.color = p.id;
+    b.innerHTML = `<span class="check">${checkSVG}</span><span class="dot" style="background:radial-gradient(circle at 34% 30%, ${mix(p.body, '#ffffff', .5)}, ${p.body} 55%, ${mix(p.body, '#000000', .2)})"></span><b>${palName(p)}</b>`;
+    b.addEventListener('click', () => { state.color = p.id; render(); });
+    swatchGrid.appendChild(b);
+  });
+
+  // ───────────────────────── render ─────────────────────────
+  function render() {
+    document.querySelectorAll('[data-step]').forEach(el => { el.hidden = Number(el.dataset.step) !== state.step; });
+    document.querySelectorAll('[data-chip]').forEach(el => {
+      const n = Number(el.dataset.chip);
+      el.classList.toggle('is-now', n === state.step);
+      el.classList.toggle('is-done', n < state.step);
+    });
+    $('#preview').innerHTML = rocketSVG(state.shape, state.color);
+    shapeGrid.querySelectorAll('.opt').forEach(b => {
+      const on = b.dataset.shape === state.shape;
+      b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on);
+      b.querySelector('.mini').innerHTML = rocketSVG(b.dataset.shape, state.color, { flame: false });
+    });
+    swatchGrid.querySelectorAll('.opt').forEach(b => {
+      const on = b.dataset.color === state.color;
+      b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on);
+    });
+    $('#plateName').textContent = state.name || t('spaceName');
+    $('#nameBig').textContent = state.name || t('spaceName');
+    $('#customBtn').setAttribute('aria-pressed', state.custom);
+    $('#nameInput').hidden = !state.custom;
+    $('#prevBtn').disabled = state.step === 1;
+    $('#nextBtn').textContent = state.step < 3 ? t('next') : t('ready');
+    $('#prevBtn').textContent = t('prev');
+  }
+
+  // ───────────────────────── name step ─────────────────────────
+  const hint = $('#nameHint'), input = $('#nameInput');
+  const setHint = (msg, warn) => { hint.textContent = msg; hint.classList.toggle('warn', !!warn); };
+  $('#rerollBtn').addEventListener('click', () => {
+    state.custom = false; state.ni = randomPair(state.ni); state.name = nameOf(state.ni); input.value = '';
+    setHint(t('hintBase', { n: nameMax() })); render();
+  });
+  $('#customBtn').addEventListener('click', () => {
+    state.custom = !state.custom; render();
+    if (state.custom) { input.value = state.name; input.focus(); setHint(t('hintEdit', { n: nameMax() })); }
+  });
+  input.addEventListener('input', () => {
+    const v = input.value.trim();
+    if (v) state.name = v.slice(0, nameMax());
+    if (v && !NAME_RE.test(v)) setHint(t('hintBad'), true);
+    else setHint(t('hintGood'));
+    render();
+  });
+
+  // ───────────────────────── navigation ─────────────────────────
+  $('#prevBtn').addEventListener('click', () => { if (state.step > 1) { state.step--; render(); } });
+  $('#nextBtn').addEventListener('click', () => {
+    if (state.step < 3) { state.step++; render(); return; }
+    const name = state.name.trim();
+    if (!nameOk(name)) { setHint(t('hintCheck', { n: nameMax() }), true); return; }
+    askCard(name);
+  });
+
+  // ─────────────── link to the main screen board ───────────────
+  // 연동 지점: 지금은 같은 브라우저에 열린 메인 보드 탭으로 방송(BroadcastChannel)하고 기록을 남겨요.
+  // 나중에 Wi-Fi 중계 서버나 USB(Web Serial)로 보낼 때는 이 함수만 바꾸면 돼요.
+  const CHANNEL = 'sangsang-launchpad';
+  let bc = null;
+  try { bc = new BroadcastChannel(CHANNEL); } catch (e) { bc = null; }
+  // 임베드(시뮬레이터 안)일 때는 부모 창(=서버 역할)으로, 혼자 열렸을 때는 BroadcastChannel로 보내요.
+  const EMBED = window.parent !== window;
+  function busPost(msg) {
+    if (EMBED) { try { window.parent.postMessage({ ssl: msg }, '*'); } catch (e) {} }
+    else { try { bc && bc.postMessage(msg); } catch (e) {} }
+  }
+  function sendJoin(msg) {
+    busPost(msg);
+    try {
+      const k = 'ssl:joins';
+      const list = JSON.parse(localStorage.getItem(k) || '[]');
+      list.push(msg);
+      localStorage.setItem(k, JSON.stringify(list.slice(-50)));
+    } catch (e) { /* storage blocked */ }
+    $('#devJson').textContent = JSON.stringify(msg, null, 2);
+  }
+  const profileId = () => 'P-' + Date.now().toString(36).slice(-4).toUpperCase() + randInt(36 * 36).toString(36).toUpperCase().padStart(2, '0');
+
+  // ───────────────────────── launch + done ─────────────────────────
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 120) : ms));
+  let busy = false, resetTimer = null;
+  async function launch(name, uid) {
+    if (busy) return; busy = true;
+    const msg = {
+      type: 'join',
+      profile: profileId(),
+      card: uid || null,       // 매표소 리더기로 읽은 카드 UID
+      name,
+      rocket: { shape: state.shape, color: state.color },
+      time: new Date().toISOString(),
+    };
+    sendJoin(msg);
+    const L = $('#launch'), count = $('#count'), lr = $('#launchRocket'), st = $('#streaks');
+    lr.className = ''; lr.innerHTML = rocketSVG(state.shape, state.color);
+    st.className = 'streaks'; st.innerHTML = Array.from({ length: 18 }, () =>
+      `<i style="left:${randInt(100)}%;animation-delay:-${(Math.random() * .55).toFixed(2)}s;opacity:${(.3 + Math.random() * .6).toFixed(2)}"></i>`).join('');
+    L.hidden = false;
+    for (const n of ['3', '2', '1']) {
+      count.textContent = n; count.classList.remove('pop'); void count.offsetWidth; count.classList.add('pop');
+      if (n === '1') lr.classList.add('shake');
+      await wait(720);
+    }
+    count.textContent = t('liftoff'); count.classList.remove('pop'); void count.offsetWidth; count.classList.add('pop');
+    lr.classList.remove('shake'); lr.classList.add('liftoff'); st.classList.add('on');
+    await wait(1300);
+    showDone(name);
+    L.hidden = true; busy = false;
+  }
+  function showDone(name) {
+    $('#doneName').textContent = name;
+    $('#doneRocket').innerHTML = rocketSVG(state.shape, state.color);
+    $('#boardMini').innerHTML = boardMini(name, state.shape, state.color);
+    $('#done').hidden = false;
+    const bar = $('#resetBar'); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
+    let left = 15;
+    $('#resetText').textContent = t('reset', { n: left });
+    clearInterval(resetTimer);
+    resetTimer = setInterval(() => {
+      left--;
+      $('#resetText').textContent = t('reset', { n: Math.max(left, 0) });
+      if (left <= 0) restart();
+    }, 1000);
+  }
+  // ───────────── card wait: 매표소 RFID 리더 ─────────────
+  let waitingName = null;
+  const cw = $('#cardWait'), cwSub = $('#cwSub');
+  function askCard(name) {
+    waitingName = name;
+    cwSub.classList.remove('warn');
+    cwSub.innerHTML = t('cwSub', { name: esc(name) });
+    $('#cwSkip').hidden = EMBED;
+    cw.hidden = false;
+    busPost({ type: 'kiosk_wait', on: true, name, rocket: { shape: state.shape, color: state.color } });
+  }
+  function cancelCard() {
+    if (waitingName === null && cw.hidden) return;
+    waitingName = null; cw.hidden = true;
+    busPost({ type: 'kiosk_wait', on: false });
+  }
+  $('#cwCancel').addEventListener('click', cancelCard);
+  $('#cwSkip').addEventListener('click', () => { const n = waitingName; cancelCard(); if (n) launch(n, null); });
+  window.addEventListener('message', e => {
+    const d = e.data && e.data.ssl; if (!d) return;
+    if (d.type === 'lang') { setLang(d.lang); return; }
+    if (d.type === 'card_tap' && waitingName !== null) {
+      if (d.used) {
+        cwSub.classList.add('warn');
+        cwSub.textContent = t('cwUsed', { name: d.usedBy });
+        return;
+      }
+      const n = waitingName; waitingName = null; cw.hidden = true;
+      busPost({ type: 'kiosk_wait', on: false });
+      launch(n, d.uid);
+    }
+  });
+
+  function restart() {
+    cancelCard();
+    clearInterval(resetTimer);
+    $('#done').hidden = true;
+    state = fresh(); input.value = '';
+    setHint(t('hintBase', { n: nameMax() }));
+    render();
+  }
+  $('#againBtn').addEventListener('click', restart);
+
+  // ───────────── kiosk helpers: idle reset, wake lock, fullscreen ─────────────
+  let idleAt = Date.now();
+  const touch = () => { idleAt = Date.now(); };
+  ['pointerdown', 'keydown'].forEach(t => window.addEventListener(t, touch, { passive: true }));
+  setInterval(() => {
+    const untouched = state.step === 1 && state.shape === 'classic' && state.color === 'sky';
+    if ($('#done').hidden && !busy && !untouched && Date.now() - idleAt > 90000) restart();
+  }, 5000);
+  let wakeAsked = false;
+  window.addEventListener('pointerdown', () => {
+    if (wakeAsked || !('wakeLock' in navigator)) return;
+    wakeAsked = true;
+    navigator.wakeLock.request('screen').catch(() => {});
+  }, { passive: true });
+  const fsBtn = $('#fsBtn');
+  if (!document.documentElement.requestFullscreen) fsBtn.hidden = true;
+  fsBtn.addEventListener('click', () => {
+    const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    if (p && p.catch) p.catch(() => { fsBtn.hidden = true; });
+  });
+
+  // ───────────── dev panel: key D, or hold the logo for 1 second ─────────────
+  const dev = $('#dev');
+  const toggleDev = () => { dev.hidden = !dev.hidden; };
+  window.addEventListener('keydown', e => { if ((e.key === 'd' || e.key === 'D') && document.activeElement !== input) toggleDev(); });
+  let holdT = null;
+  $('#brand').addEventListener('pointerdown', () => { holdT = setTimeout(toggleDev, 1000); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => $('#brand').addEventListener(t, () => clearTimeout(holdT)));
+  $('#devClose').addEventListener('click', toggleDev);
+  $('#devCopy').addEventListener('click', () => {
+    const text = $('#devJson').textContent;
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents($('#devJson')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(fallback); else fallback();
+  });
+
+  // ───────────────────────── starfield ─────────────────────────
+  const cv = $('#stars'), ctx = cv.getContext('2d');
+  let stars = [], W = 0, H = 0;
+  function sizeSky() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({ length: Math.round(W * H / 9000) }, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .3, p: Math.random() * Math.PI * 2, s: .6 + Math.random() * 1.6,
+      c: Math.random() < .15 ? '255,233,160' : '255,255,255' }));
+  }
+  function drawSky(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      const a = reduce ? .7 : .35 + .45 * (1 + Math.sin(t / 1000 * s.s + s.p)) / 2;
+      ctx.fillStyle = `rgba(${s.c},${a.toFixed(3)})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(drawSky);
+  }
+  sizeSky(); addEventListener('resize', sizeSky); requestAnimationFrame(drawSky);
+
+  function setLang(l) { if (l !== 'ko' && l !== 'en') return; LANG = l; applyLang(); }
+  function applyLang() {
+    document.documentElement.lang = LANG;
+    document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
+    shapeGrid.querySelectorAll('.opt').forEach(b => { const s = shp(b.dataset.shape); b.querySelector('b').textContent = shpName(s); b.querySelector('span:not(.check)').textContent = LANG === 'en' ? s.en[1] : s.desc; });
+    swatchGrid.querySelectorAll('.opt').forEach(b => { b.querySelector('b').textContent = palName(pal(b.dataset.color)); });
+    input.maxLength = nameMax(); input.placeholder = t('ph', { n: nameMax() });
+    if (!state.custom) state.name = nameOf(state.ni); else state.name = state.name.slice(0, nameMax());
+    setHint(t('hintBase', { n: nameMax() }));
+    if (!$('#done').hidden) $('#doneName').textContent = $('#doneName').textContent;
+    if (waitingName !== null) { waitingName = state.name; cwSub.innerHTML = t('cwSub', { name: esc(waitingName) }); }
+    render();
+  }
+  $('#brandMark').innerHTML = `<svg viewBox="-110 -130 220 300" aria-hidden="true">${rocketInner('classic', 'sunny', { flame: true, face: false })}</svg>`;
+  applyLang();
+})();
+</script>
+
+</body></html>

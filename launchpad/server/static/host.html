@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SangSang Launchpad · __SCREEN__</title>
+<style>
+html,body{margin:0;height:100%;background:#060a1a;overflow:hidden}
+iframe{border:0;width:100%;height:100%;display:block}
+#st{position:fixed;right:10px;bottom:10px;font:13px system-ui,sans-serif;color:#fff;background:#c0392be6;padding:6px 10px;border-radius:8px;display:none;z-index:9}
+</style>
+</head>
+<body>
+<!-- 시뮬레이터 화면을 그대로 띄우고, 화면 ↔ 서버(웹소켓) 메시지를 이어 주는 다리 페이지 -->
+<iframe id="f" allow="fullscreen; screen-wake-lock; autoplay" title="__SCREEN__"></iframe>
+<div id="st">서버 연결이 끊겼어요 · 다시 연결 중…</div>
+<script>
+{
+  const NAME = '__SCREEN__';
+  const f = document.getElementById('f'), st = document.getElementById('st');
+  f.src = '/pages/' + NAME + '.html?live=1';
+  let ws = null, queue = [], frameReady = false;
+  const toFrame = m => { try { f.contentWindow.postMessage({ ssl: m }, '*'); } catch (e) {} };
+  function connect() {
+    ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws/' + NAME);
+    ws.onopen = () => {
+      st.style.display = 'none';
+      queue.splice(0).forEach(s => ws.send(s));
+      if (frameReady) toFrame({ type: 'ping' });   // board → board_ready, exit → exit_ready
+    };
+    ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (_) { return; } toFrame(m); };
+    ws.onclose = () => { st.style.display = 'block'; setTimeout(connect, 2000); };
+  }
+  addEventListener('message', e => {
+    if (e.source !== f.contentWindow) return;
+    const d = e.data && e.data.ssl; if (!d) return;
+    const s = JSON.stringify(d);
+    if (ws && ws.readyState === 1) ws.send(s); else queue.push(s);
+  });
+  f.addEventListener('load', () => { frameReady = true; setTimeout(() => toFrame({ type: 'ping' }), 300); });
+  connect();
+}
+</script>
+</body>
+</html>
