@@ -1,4 +1,4 @@
-# Chase the Star — ACDT Project 2, team G27 (B-2)
+# ⭐️Chase the Star🚀 — ACDT Project 2, team G27
 
 RFID quiz stations for Seoul Children's Museum. At each station an ESP32 predicts a child's chance of a
 correct first try (logistic regression, 11 numbers, 44 bytes) and keeps a running tally of
